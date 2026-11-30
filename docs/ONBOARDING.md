@@ -5,13 +5,17 @@ authorization and the Dealership Pass-Through Agreement as separate attachments.
 
 ```
 onboard/roadvantage/
-  index.html      the dealer-facing flow
-  link.html       rep tool: builds a personalised link to text or email
-  app.js          form logic, signature pad, PDF filling (pdf-lib)
-  app.css         DriveOne tokens, mobile first
+  index.html      the dealer-facing flow (officer and beneficiary modes)
+  link.html       rep tool: builds a personalised link to text or email, with Schedule A
+  app.js          form logic, signature pads, hand-off and resume links, PDF filling (pdf-lib)
+  app.css         Premier X palette, mobile first
+  brand/          premier-x.svg wordmark. Drop the real premier-x.png here and it is used instead.
   forms/          the blank source PDFs, served as-is so dealers can read them first
   vendor/         pdf-lib 1.17.1, vendored so the page has no CDN dependency
 ```
+
+Branded **Premier X**. The SVG in `brand/` is a drawn approximation of the logo; add the
+official PNG as `brand/premier-x.png` and both pages pick it up with no other change.
 
 `npm run publish:static` copies `onboard/` into `public/onboard/`, so on Vercel the flow is
 served at `/onboard/roadvantage/` and the rep tool at `/onboard/roadvantage/link.html`.
@@ -21,14 +25,17 @@ served at `/onboard/roadvantage/` and the rep tool at `/onboard/roadvantage/link
 1. **Dealership.** Legal name, DBA, address, email, phone, optional RoadVantage dealership code.
 2. **Payee.** Who receives pass-through payments.
    *The dealership* (default): tax classification and EIN.
-   *An individual* (an F&I manager paid an incentive): name as on the Social Security card,
-   SSN, home address, email. The W-9 and the deposit account are then that person's.
+   *An individual* (an F&I manager paid an incentive): name and email, then either
+   *Here with me* (they add SSN and home address now and sign on the same device) or
+   *Somewhere else* (the officer signs the dealership portion only, then sends them a
+   signing link; see Hand-off below). The W-9 and the deposit account are that person's.
 3. **Bank.** Checking or savings, name on account, bank, routing (ABA checksum validated),
    account number entered twice, optional photo of a voided check. The photo is re-encoded
    as JPEG at a maximum of 1600 px and appended to the ACH form as its own page.
 4. **Sign.** Officer name and title, effective date, a list of what is being signed with links
-   to the blank forms, a finger or mouse signature pad, and an e-sign consent checkbox.
-   In individual mode there is a second pad for the beneficiary.
+   to the blank forms and the Schedule A table if the rep set one, a signature pad with
+   *Draw* (finger or mouse) and *Type* (name rendered in a handwriting face) tabs, and an
+   e-sign consent checkbox. In individual mode there is a second pad for the beneficiary.
 5. **Review and send.** A summary with Edit links, then *Build my documents*. The result
    screen lists the three PDFs with View and Save, a combined packet PDF, and on phones a
    *Send all documents* button that opens the native share sheet with the three PDFs
@@ -38,6 +45,32 @@ served at `/onboard/roadvantage/` and the rep tool at `/onboard/roadvantage/link
 Everything runs in the browser. No field, signature or file is sent to a server. Non
 sensitive fields are kept in `sessionStorage` so a reload does not lose the form; the EIN,
 SSN, routing and account numbers, signatures and uploads are never stored.
+
+## Save for later
+
+*Save for later* in the header (steps 1 to 4) produces a link ending in `#r=…` that holds
+the answers so far, the current step, the rep and Schedule A, compressed into the URL
+fragment. Fragments are never sent to the server. For security the link leaves out the EIN,
+SSN, routing and account numbers, the voided check and signatures; the resumed page says so
+and re-asks for them before building. Works in both officer and beneficiary modes.
+
+## Hand-off to a remote beneficiary
+
+When the payee is an individual who is not present, the officer picks *Somewhere else*. The
+bank step is skipped, the officer signs the dealership line only, and the review step ends
+with *Create link for <name>*. That link (`#h=…`) carries the dealership details, officer
+name and title, effective date, rep, Schedule A, the beneficiary's name and email, and the
+officer's signature (stroke points or typed name, re-rendered on the other device), again
+compressed into the fragment. Typical length is under 1 KB, fine for email, AirDrop and
+iMessage.
+
+Opening it puts the page in beneficiary mode: welcome names the officer and dealership,
+then Your details (SSN, home address), Bank, Sign (beneficiary pad only), Review and Send.
+All three documents are built there with both signatures in the right places, and the audit
+line on each page records who signed which portion and when. The send screen also reminds
+the beneficiary to copy the officer.
+
+Nothing is stored on a server, so if the link is lost the officer runs their part again.
 
 ## Where each answer lands
 
@@ -81,6 +114,12 @@ https://<host>/onboard/roadvantage/?rep=Ryan&email=ryan%40example.com&dealer=Bob
 `rep`, `email`, `phone`, `dealer` and `code` are all optional. Without `email`, the result
 screen tells the dealer to send the documents to RoadVantage accounting directly.
 
+**Schedule A.** The rep tool has four rows (product, pass-through, no-chargeback fee,
+adjusted dealer price). Filled rows travel in the link as `sa=` (base64url JSON), appear on
+the Sign step and in Review as "set by your rep", and print into the Schedule A table on
+page 2 of the agreement. Dealers cannot edit them. Leave the rows blank and page 2 stays
+blank for RoadVantage.
+
 ## Hosting
 
 The flow is static and already wired into `npm run vercel-build`. Two things gate a dealer
@@ -95,8 +134,8 @@ actually opening it:
 
 ## Changing things
 
-- Partner name, legal name, address, ACH return email and form paths: `CONFIG` at the top of
-  `app.js`.
+- Program name, logo, partner name, legal name, address, ACH return email and form paths:
+  `CONFIG` at the top of `app.js`. Colors: the `:root` block at the top of `app.css`.
 - Signature positions and font sizes: `buildW9`, `buildACH`, `buildPT` in `app.js`. Field
   names come from the PDFs' own AcroForm definitions.
 - Replacing a blank form: drop the new PDF in `forms/` and check the field names still match
@@ -107,6 +146,6 @@ actually opening it:
 - Nothing is emailed automatically. That would need a server and a mail provider holding the
   dealer's SSN and bank details in transit. If wanted later, a Vercel function plus Resend can
   post the finished PDFs to the rep; the page already has the bytes in memory.
-- No remote signing. Both signatures happen on the same device. If the officer and an
-  individual beneficiary are not together, run the flow twice or sign the pass-through on paper.
-- Schedule A (page 2 of the agreement) is left blank for RoadVantage to complete.
+- No CRM or logging. Completion is known when the rep receives the email.
+- The hand-off is one direction, officer first. The beneficiary cannot start before the
+  officer has signed, because the officer's signature travels inside the link.

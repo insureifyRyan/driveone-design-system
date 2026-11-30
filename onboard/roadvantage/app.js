@@ -32,7 +32,7 @@ let pos = 0;          // position in flow()
 
 {
   // Logo: a real raster file wins if present (drop it in brand/premier-x.png), else the inline SVG wordmark.
-  const sub = $('#brand').querySelector('.brand__sub')?.textContent || 'Dealer Enrollment';
+  const sub = $('#brand').querySelector('.brand__sub')?.textContent || 'Road Vantage Enrollment';
   const place = html => { $('#brand').innerHTML = `${html}<span class="brand__sep">·</span><span class="brand__sub">${sub}</span>`; };
   fetch(CONFIG.logoPng, { method: 'HEAD' }).then(r => { if (!r.ok || !/image/.test(r.headers.get('content-type') || '')) throw 0; place(`<img src="${CONFIG.logoPng}" alt="${CONFIG.programName}">`); })
     .catch(() => fetch(CONFIG.logoUrl).then(r => r.text()).then(place).catch(() => {}));
@@ -158,7 +158,7 @@ function refreshConditional() {
   const sa = ben ? (handoff.scheduleA || []) : scheduleA;
   $('#scheduleABox').hidden = !sa.length;
   if (sa.length) $('#scheduleATable').innerHTML = '<tr><th>Product</th><th>Pass-through</th><th>NCB fee</th><th>Adj. dealer price</th></tr>' + sa.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
-  if (ben) { $('#wbOfficer').textContent = `${handoff.officer.name}, ${handoff.officer.title}`; $('#wbDealer').textContent = handoff.dealer.legalName; }
+  if (ben) { $('#wbOfficer').textContent = joinParts(handoff.officer.name, handoff.officer.title) || 'The dealership officer'; $('#wbDealer').textContent = handoff.dealer.legalName || 'the dealership'; }
   renderStepper();
 }
 $('#acctName').addEventListener('input', e => { e.target.dataset.touched = '1'; });
@@ -180,6 +180,8 @@ function fmtStamp(date) { return new Date(date).toLocaleString('en-US', { month:
 const slug = s => (s || 'dealer').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const joinParts = (...p) => p.filter(x => x && String(x).trim()).join(', ');
+const joinAddr = (city, state, zip) => [city, [state, zip].filter(Boolean).join(' ')].filter(x => x && x.trim()).join(', ');
 
 /* ---------- Validation ---------- */
 function setError(el, msg) {
@@ -192,46 +194,16 @@ function clearErrors(step) { $$('.field.is-invalid', step).forEach(f => f.classL
 const need = (id, msg = 'Required') => { const el = $('#' + id); const ok = el.value.trim() !== ''; setError(el, ok ? '' : msg); return ok; };
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
+/* Nothing is mandatory. Blank answers stay blank on the forms, so RoadVantage or the rep can
+ * complete them later. Only a mismatched account-number confirmation is pointed out, and even
+ * that does not block. */
 function validateSection(n) {
   const step = sections[n]; clearErrors(step);
-  let ok = true;
-  const ben = mode === 'beneficiary', ind = isIndividual(), remote = isRemote();
-  if (n === 1) {
-    for (const id of ['dealerLegalName', 'dealerStreet', 'dealerCity', 'dealerState']) ok = need(id) && ok;
-    const zip = $('#dealerZip'); if (!/^\d{5}$/.test(zip.value)) { setError(zip, 'Five digits'); ok = false; }
-    const em = $('#dealerEmail'); if (!emailOk(em.value)) { setError(em, 'Enter a valid email'); ok = false; }
-  }
-  if (n === 2) {
-    if (ind) {
-      ok = need('indName') && ok;
-      const em = $('#indEmail'); if (!emailOk(em.value)) { setError(em, 'Enter a valid email'); ok = false; }
-      if (!remote) {
-        for (const id of ['indStreet', 'indCity', 'indState']) ok = need(id) && ok;
-        const s = $('#indSsn'); if (digits(s.value).length !== 9) { setError(s, 'Nine digits'); ok = false; }
-        const zip = $('#indZip'); if (!/^\d{5}$/.test(zip.value)) { setError(zip, 'Five digits'); ok = false; }
-      }
-    } else {
-      ok = need('taxClass', 'Choose one') && ok;
-      if ($('#taxClass').value === 'other') ok = need('otherClass') && ok;
-      const t = $('#ein'); if (digits(t.value).length !== 9) { setError(t, 'Nine digits'); ok = false; }
-    }
-  }
   if (n === 3) {
-    for (const id of ['acctName', 'bankName']) ok = need(id) && ok;
-    const r = $('#routing'); if (!abaValid(r.value)) { setError(r, 'That is not a valid nine-digit routing number'); ok = false; }
-    const a = $('#account'); if (a.value.length < 4) { setError(a, 'Enter the full account number'); ok = false; }
-    const c = $('#accountConfirm'); if (c.value !== a.value) { setError(c, 'Account numbers do not match'); ok = false; }
+    const a = $('#account'), c = $('#accountConfirm');
+    if (c.value && a.value !== c.value) { setError(c, 'Does not match the account number above. You can still continue.'); }
   }
-  if (n === 4) {
-    if (!ben) {
-      for (const id of ['officerName', 'officerTitle', 'effectiveDate']) ok = need(id) && ok;
-      if (pads.officer.isEmpty()) { setError($('#padOfficer'), 'Please sign'); ok = false; } else setError($('#padOfficer'), '');
-    }
-    if (ben || (ind && !remote)) { if (pads.beneficiary.isEmpty()) { setError($('#padBeneficiary'), 'Please sign'); ok = false; } else setError($('#padBeneficiary'), ''); }
-    const c = $('#consent'); setError(c, c.checked ? '' : 'Please agree to continue'); ok = c.checked && ok;
-  }
-  if (!ok) { const bad = $('.field.is-invalid', step); bad && bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-  return ok;
+  return true;
 }
 
 /* ---------- Signature rendering ---------- */
@@ -263,7 +235,12 @@ async function typedToPNG(text) {
   c.fillText(text, 12, h / 2);
   return out.toDataURL('image/png');
 }
-async function sigFromData(d) { return d.m === 't' ? typedToPNG(d.t) : strokesToPNG(d.s.map(s => { const o = []; for (let i = 0; i < s.length; i += 2) o.push([s[i], s[i + 1]]); return o; })); }
+async function sigFromData(d) {
+  if (!d) return null;
+  if (d.m === 't') return d.t && d.t.trim().length > 1 ? typedToPNG(d.t.trim()) : null;
+  const strokes = (d.s || []).map(s => { const o = []; for (let i = 0; i < s.length; i += 2) o.push([s[i], s[i + 1]]); return o; }).filter(s => s.length);
+  return strokes.length ? strokesToPNG(strokes) : null;
+}
 
 class Pad {
   constructor(root) {
@@ -310,25 +287,7 @@ class Pad {
 }
 const pads = { officer: new Pad($('#padOfficer')), beneficiary: new Pad($('#padBeneficiary')) };
 
-/* ---------- Voided check ---------- */
-let checkAsset = null;
-$('#voidedCheck').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    if (f.type === 'application/pdf') { checkAsset = { kind: 'pdf', bytes: await f.arrayBuffer(), name: f.name }; $('#checkPreviewImg').removeAttribute('src'); $('#checkPreviewImg').hidden = true; }
-    else { const jpeg = await imageToJpeg(f, 1600); checkAsset = { kind: 'jpeg', bytes: jpeg, name: f.name }; $('#checkPreviewImg').src = URL.createObjectURL(new Blob([jpeg], { type: 'image/jpeg' })); $('#checkPreviewImg').hidden = false; }
-    $('#checkFileName').textContent = f.name; $('#checkPreview').hidden = false; $('#uploadCta').textContent = 'Replace voided check';
-  } catch (err) { checkAsset = null; alert('Could not read that file. Try a photo (JPG or PNG) or a PDF.'); console.error(err); }
-});
-$('#checkRemove').addEventListener('click', () => { checkAsset = null; $('#voidedCheck').value = ''; $('#checkPreview').hidden = true; $('#uploadCta').textContent = 'Add voided check'; });
-async function imageToJpeg(file, max) {
-  const bmp = await createImageBitmap(file).catch(() => null);
-  const img = bmp || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-  const w = img.width, h = img.height, s = Math.min(1, max / Math.max(w, h));
-  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
-  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-  return (await new Promise(r => c.toBlob(r, 'image/jpeg', 0.86))).arrayBuffer();
-}
+let checkAsset = null; // voided check step removed; kept null so the ACH builder stays simple
 
 /* ---------- Navigation ---------- */
 const backBtn = $('#backBtn'), nextBtn = $('#nextBtn');
@@ -357,11 +316,11 @@ function collect() {
   const dealer = ben ? handoff.dealer : {
     legalName: v('dealerLegalName'), dba: v('dealerDba'), street: v('dealerStreet'), city: v('dealerCity'), state: v('dealerState'), zip: v('dealerZip'), email: v('dealerEmail'), phone: v('dealerPhone'), code: v('dealerCode'),
   };
-  dealer.cityStateZip = `${dealer.city}, ${dealer.state} ${dealer.zip}`; dealer.address = `${dealer.street}, ${dealer.cityStateZip}`;
+  dealer.cityStateZip = joinAddr(dealer.city, dealer.state, dealer.zip); dealer.address = joinParts(dealer.street, dealer.cityStateZip);
   const tc = ind ? 'individual' : v('taxClass');
-  const ptEntity = ind ? 'individual' : ['ccorp', 'scorp', 'llc-c', 'llc-s'].includes(tc) ? 'corporation' : ['partnership', 'llc-p'].includes(tc) ? 'partnership' : tc === 'individual' ? 'individual' : v('ptEntity');
+  const ptEntity = ind ? 'individual' : !tc ? '' : ['ccorp', 'scorp', 'llc-c', 'llc-s'].includes(tc) ? 'corporation' : ['partnership', 'llc-p'].includes(tc) ? 'partnership' : tc === 'individual' ? 'individual' : v('ptEntity');
   const individual = ind ? { name: v('indName'), email: v('indEmail'), ssn: digits(v('indSsn')), street: v('indStreet'), city: v('indCity'), state: v('indState'), zip: v('indZip') } : null;
-  if (individual) { individual.cityStateZip = `${individual.city}, ${individual.state} ${individual.zip}`; individual.address = `${individual.street}, ${individual.cityStateZip}`; }
+  if (individual) { individual.cityStateZip = joinAddr(individual.city, individual.state, individual.zip); individual.address = joinParts(individual.street, individual.cityStateZip); }
   const tinIsSsn = !ind && tc === 'individual' && form.tinType.value === 'ssn';
   const payee = ind
     ? { name: individual.name, tin: individual.ssn, tinIsSsn: true, address: individual.address, street: individual.street, cityStateZip: individual.cityStateZip, email: individual.email, dba: '' }
@@ -375,6 +334,7 @@ function collect() {
     rep: ben ? (handoff.rep || rep) : rep,
     officerSignedAt: ben ? new Date(handoff.officerSignedAt) : new Date(),
     signedAt: new Date(),
+    signed: !pads.officer.isEmpty() || !pads.beneficiary.isEmpty(),
   };
 }
 
@@ -383,11 +343,11 @@ function renderReview() {
   const d = collect();
   const ben = mode === 'beneficiary', remote = isRemote();
   const mask = s => s ? '•••••' + s.slice(-4) : '';
-  const section = (title, step, rows) => `<div class="review"><div class="review__head"><h2>${title}</h2>${step == null ? '' : `<button type="button" class="link" data-goto="${step}">Edit</button>`}</div><dl>${rows.filter(r => r[1]).map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join('')}</dl></div>`;
+  const section = (title, step, rows) => `<div class="review"><div class="review__head"><h2>${title}</h2>${step == null ? '' : `<button type="button" class="link" data-goto="${step}">Edit</button>`}</div><dl>${rows.map(([k, val]) => `<dt>${k}</dt><dd>${val ? esc(val) : '<span class="blank">left blank</span>'}</dd>`).join('')}</dl></div>`;
   const gotoPos = sec => flow().indexOf(sec);
-  const classLabel = $('#taxClass').selectedOptions[0]?.textContent || '';
+  const classLabel = $('#taxClass').value ? ($('#taxClass').selectedOptions[0]?.textContent || '') : '';
   const blocks = [];
-  blocks.push(section(ben ? 'Dealership (completed by officer)' : 'Dealership', ben ? null : gotoPos(1), [['Legal name', d.dealer.legalName], ['DBA', d.dealer.dba], ['Address', d.dealer.address], ['Email', d.dealer.email], ['Phone', d.dealer.phone], ['Dealership code', d.dealer.code], ...(ben ? [['Signed by', `${d.officer.name}, ${d.officer.title}`], ['Effective date', fmtDate(d.effectiveDate)]] : [])]));
+  blocks.push(section(ben ? 'Dealership (completed by officer)' : 'Dealership', ben ? null : gotoPos(1), [['Legal name', d.dealer.legalName], ['DBA', d.dealer.dba], ['Address', d.dealer.address], ['Email', d.dealer.email], ['Phone', d.dealer.phone], ['Dealership code', d.dealer.code], ...(ben ? [['Signed by', joinParts(d.officer.name, d.officer.title)], ['Effective date', fmtDate(d.effectiveDate)]] : [])]));
   if (d.ind) {
     blocks.push(remote
       ? section('Beneficiary', gotoPos(2), [['Name', d.individual.name], ['Email', d.individual.email], ['Status', 'Will add SSN, address, bank account and signature from the link']])
@@ -395,11 +355,11 @@ function renderReview() {
   } else {
     blocks.push(section('Tax information', gotoPos(2), [['Payee', 'The dealership'], ['Classification', classLabel + (d.taxClass === 'other' ? ` (${d.otherClass})` : '')], [d.payee.tinIsSsn ? 'SSN' : 'EIN', mask(d.payee.tin)], ['Pass-through entity type', cap(d.ptEntity)]]));
   }
-  if (!remote) blocks.push(section('Deposit account', gotoPos(3), [['Type', cap(d.bank.type)], ['Name on account', d.bank.name], ['Bank', d.bank.bankName], ['Routing', d.bank.routing], ['Account', mask(d.bank.account)], ['Voided check', checkAsset ? checkAsset.name : 'Not attached'], ['Details', d.bank.note]]));
+  if (!remote) blocks.push(section('Deposit account', gotoPos(3), [['Type', cap(d.bank.type)], ['Name on account', d.bank.name], ['Bank', d.bank.bankName], ['Routing', d.bank.routing], ['Account', mask(d.bank.account)], ['Details', d.bank.note]]));
   if (d.scheduleA.length) blocks.push(section('Schedule A (set by your rep)', null, d.scheduleA.map(r => [r[0] || 'Program', [r[1] && `pass-through ${r[1]}`, r[2] && `NCB fee ${r[2]}`, r[3] && `adj. dealer price ${r[3]}`].filter(Boolean).join(' · ')])));
   blocks.push(section(ben ? 'Your signature' : 'Signer', gotoPos(4), ben
-    ? [['Signed by', d.individual.name], ['Applied to', 'W-9, ACH authorization, agreement beneficiary line']]
-    : [['Officer', `${d.officer.name}, ${d.officer.title}`], ['Effective date', fmtDate(d.effectiveDate)], ['Signatures', remote ? 'Officer (dealership line). Beneficiary signs from the link.' : d.ind ? 'Officer and beneficiary' : 'Officer (applied to all documents)']]));
+    ? [['Signed by', pads.beneficiary.isEmpty() ? '' : d.individual.name], ['Applied to', 'W-9, ACH authorization, agreement beneficiary line']]
+    : [['Officer', joinParts(d.officer.name, d.officer.title)], ['Effective date', fmtDate(d.effectiveDate)], ['Signatures', pads.officer.isEmpty() ? 'Not signed yet' : remote ? 'Officer (dealership line). Beneficiary signs from the link.' : d.ind ? (pads.beneficiary.isEmpty() ? 'Officer only' : 'Officer and beneficiary') : 'Officer (applied to all documents)']]));
   $('#reviewBody').innerHTML = blocks.join('');
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => show(+b.dataset.goto)));
   $('#generateBtn').hidden = remote; $('#handoffBtn').hidden = !remote;
@@ -411,16 +371,15 @@ function renderReview() {
 
 /* ---------- Hand-off (officer -> beneficiary) ---------- */
 $('#handoffBtn').addEventListener('click', async () => {
-  for (const n of [1, 2, 4]) if (!validateSection(n)) { show(flow().indexOf(n)); return; }
   const d = collect();
   const payload = {
     v: 1, kind: 'handoff', dealer: d.dealer, officer: d.officer, effectiveDate: d.effectiveDate, rep: d.rep, scheduleA: d.scheduleA,
     beneficiary: { name: d.individual.name, email: d.individual.email }, officerSig: pads.officer.toJSON(), officerSignedAt: d.signedAt.toISOString(),
   };
   const url = location.origin + location.pathname + '#h=' + await encodeToken(payload);
-  const name = d.individual.name;
+  const name = d.individual.name || 'the beneficiary';
   $('#hoName').textContent = name; $('#hoLink').textContent = url;
-  const msg = `${d.officer.name} at ${d.dealer.legalName} has signed the dealership portion of your RoadVantage pass-through enrollment. Open this link to add your details, deposit account and signature. It takes about three minutes: ${url}`;
+  const msg = `${d.officer.name || 'The officer'} at ${d.dealer.legalName || 'the dealership'} has signed the dealership portion of your RoadVantage pass-through enrollment. Open this link to add your details, deposit account and signature. It takes about three minutes: ${url}`;
   $('#hoMail').href = `mailto:${encodeURIComponent(d.individual.email)}?subject=${encodeURIComponent('Your RoadVantage enrollment: finish your part')}&body=${encodeURIComponent(msg)}`;
   $('#hoSms').href = `sms:?&body=${encodeURIComponent(msg)}`;
   $('#hoShare').hidden = !navigator.share;
@@ -453,6 +412,7 @@ async function blank(key) {
   return cache[key];
 }
 function drawFit(page, img, box) {
+  if (!img) return;
   const s = Math.min(box.w / img.width, box.h / img.height); const w = img.width * s, h = img.height * s;
   page.drawImage(img, { x: box.x, y: box.y + (box.h - h) / 2, width: w, height: h });
 }
@@ -466,8 +426,8 @@ function cleanAnnots(doc) {
 }
 function finish(doc) { doc.getForm().flatten(); cleanAnnots(doc); }
 function auditLine(d) {
-  if (d.mode === 'beneficiary') return `Dealership portion signed by ${d.officer.name} ${fmtStamp(d.officerSignedAt)}; beneficiary portion signed by ${d.individual.name} ${fmtStamp(d.signedAt)} via ${CONFIG.programName} dealer enrollment.`;
-  return `Completed and electronically signed ${fmtStamp(d.signedAt)} via ${CONFIG.programName} dealer enrollment.`;
+  if (d.mode === 'beneficiary') return `Dealership portion completed by ${d.officer.name || 'dealership'} ${fmtStamp(d.officerSignedAt)}; beneficiary portion completed by ${d.individual.name || 'beneficiary'} ${fmtStamp(d.signedAt)} via ${CONFIG.programName} dealer enrollment.`;
+  return `Completed ${d.signed ? 'and electronically signed ' : ''}${fmtStamp(d.signedAt)} via ${CONFIG.programName} dealer enrollment.`;
 }
 
 async function buildW9(d, sigPng) {
@@ -488,7 +448,7 @@ async function buildW9(d, sigPng) {
   if (d.payee.tinIsSsn) { T('f1_11[0]').setText(tin.slice(0, 3)); T('f1_12[0]').setText(tin.slice(3, 5)); T('f1_13[0]').setText(tin.slice(5)); }
   else { T('f1_14[0]').setText(tin.slice(0, 2)); T('f1_15[0]').setText(tin.slice(2)); }
   const page = doc.getPages()[0]; const font = await doc.embedFont(StandardFonts.Helvetica);
-  drawFit(page, await doc.embedPng(sigPng), { x: 172, y: 193, w: 205, h: 26 });
+  if (sigPng) drawFit(page, await doc.embedPng(sigPng), { x: 172, y: 193, w: 205, h: 26 });
   page.drawText(fmtDate(d.effectiveDate), { x: 405, y: 199, size: 9, font });
   stamp(page, font, auditLine(d)); finish(doc); return doc;
 }
@@ -503,28 +463,17 @@ async function buildACH(d, sigPng) {
   f.getTextField('1TransitABA').setText(d.bank.routing);
   f.getTextField('1Account').setText(d.bank.account);
   f.getTextField('1Deposit TypeDetails').setText(d.bank.note || `${cap(d.bank.type)} · ${CONFIG.partnerName} pass-through payments`);
-  const extra = [d.dealer.code ? `Dealership code ${d.dealer.code}` : '', d.ind ? `Beneficiary: ${d.individual.name} (individual)` : `Payee: ${d.dealer.legalName}`, checkAsset ? 'Voided check attached (next page).' : ''].filter(Boolean).join('   ');
+  const extra = [d.dealer.code ? `Dealership code ${d.dealer.code}` : '', d.ind ? (d.individual.name ? `Beneficiary: ${d.individual.name} (individual)` : '') : (d.dealer.legalName ? `Payee: ${d.dealer.legalName}` : '')].filter(Boolean).join('   ');
   f.getTextField('1PLEASE USE THIS AREA TO LIST ACCOUNT NUMBERS AND ADDITIONAL DETAILSRow1').setText(extra);
-  f.getTextField('1Authorized NameTitle').setText(d.ind ? `${d.individual.name}, Beneficiary` : `${d.officer.name}, ${d.officer.title}`);
+  f.getTextField('1Authorized NameTitle').setText(d.ind ? joinParts(d.individual.name, d.individual.name && 'Beneficiary') : joinParts(d.officer.name, d.officer.title));
   f.getTextField('1Company Name').setText(d.dealer.legalName);
   f.getTextField('1Date').setText(fmtDate(d.effectiveDate));
   f.getTextField('1Email Address').setText(d.payee.email);
   const page = doc.getPages()[0]; const font = await doc.embedFont(StandardFonts.Helvetica);
-  drawFit(page, await doc.embedPng(sigPng), { x: 100, y: 256, w: 200, h: 21 });
+  if (sigPng) drawFit(page, await doc.embedPng(sigPng), { x: 100, y: 256, w: 200, h: 21 });
   stamp(page, font, auditLine(d)); finish(doc);
-  if (checkAsset) await appendCheck(doc, d, font);
   return doc;
 }
-async function appendCheck(doc, d, font) {
-  if (checkAsset.kind === 'pdf') { const src = await PDFDocument.load(checkAsset.bytes); (await doc.copyPages(src, src.getPageIndices())).forEach(p => doc.addPage(p)); return; }
-  const page = doc.addPage([612, 792]); const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  page.drawText('Voided check', { x: 36, y: 740, size: 16, font: bold });
-  page.drawText(`${d.bank.name} · ${d.bank.bankName} · attached to the ACH authorization for ${d.dealer.legalName}`, { x: 36, y: 720, size: 10, font });
-  const img = await doc.embedJpg(checkAsset.bytes); const box = { x: 36, y: 120, w: 540, h: 580 };
-  const s = Math.min(box.w / img.width, box.h / img.height); const w = img.width * s, h = img.height * s;
-  page.drawImage(img, { x: box.x + (box.w - w) / 2, y: box.y + box.h - h, width: w, height: h });
-}
-
 async function buildPT(d, sigOfficerPng, sigBeneficiaryPng) {
   const doc = await PDFDocument.load(await blank('pt'));
   const f = doc.getForm();
@@ -535,15 +484,16 @@ async function buildPT(d, sigOfficerPng, sigBeneficiaryPng) {
   T('offices at 8834 N Capital of Texas Highway Suite 250 Austin TX 78759 hereinafter ADMINISTRATOR and', d.dealer.legalName, 7);
   T('with principal offices at', d.dealer.address, 7);
   T('DATE_2', fmtDate(d.effectiveDate, true), 8);
-  T('Printed NameTitle of Dealership Corporate Officer', `${d.officer.name}, ${d.officer.title}`, 9);
+  T('Printed NameTitle of Dealership Corporate Officer', joinParts(d.officer.name, d.officer.title), 9);
   T('Printed Name', d.payee.name, 9);
-  T('Social Security Number or Tax Identification Number', d.payee.tinIsSsn ? fmtSSN(d.payee.tin) : fmtEIN(d.payee.tin), 9);
+  T('Social Security Number or Tax Identification Number', d.payee.tin ? (d.payee.tinIsSsn ? fmtSSN(d.payee.tin) : fmtEIN(d.payee.tin)) : '', 9);
   T('Address for Passthrough amount Payment', d.payee.address, 9);
-  f.getCheckBox({ corporation: 'Corporation', partnership: 'Partnership', individual: 'IndividualSole Proprietorship' }[d.ptEntity]).check();
+  const ptBox = { corporation: 'Corporation', partnership: 'Partnership', individual: 'IndividualSole Proprietorship' }[d.ptEntity];
+  if (ptBox) f.getCheckBox(ptBox).check();
   d.scheduleA.forEach((r, i) => { const n = i + 1; T(`Product DescriptionRow${n}`, r[0], 9); T(`PassThroughRow${n}`, r[1], 9); T(`No Chargeback FeeRow${n}`, r[2], 9); T(`Adjusted Dealer PriceRow${n}`, r[3], 9); });
   const page = doc.getPages()[0]; const font = await doc.embedFont(StandardFonts.Helvetica);
-  drawFit(page, await doc.embedPng(sigOfficerPng), { x: 280, y: 316, w: 172, h: 26 });
-  drawFit(page, await doc.embedPng(sigBeneficiaryPng), { x: 216, y: 107, w: 360, h: 21 });
+  if (sigOfficerPng) drawFit(page, await doc.embedPng(sigOfficerPng), { x: 280, y: 316, w: 172, h: 26 });
+  if (sigBeneficiaryPng) drawFit(page, await doc.embedPng(sigBeneficiaryPng), { x: 216, y: 107, w: 360, h: 21 });
   stamp(page, font, auditLine(d)); finish(doc); return doc;
 }
 async function buildPacket(docs) {
@@ -555,7 +505,6 @@ async function buildPacket(docs) {
 /* ---------- Generate & send ---------- */
 let outputs = [];
 $('#generateBtn').addEventListener('click', async () => {
-  for (const n of flow().slice(1, -1)) if (!validateSection(n)) { show(flow().indexOf(n)); return; }
   const d = collect();
   const overlay = $('#overlay'); overlay.hidden = false;
   try {
@@ -631,7 +580,7 @@ for (const id of ['startOverBtn', 'startOverBtn2']) $('#' + id).addEventListener
       }
     } else if (hash.get('h')) {
       const h = await decodeToken(hash.get('h'));
-      if (h && h.kind === 'handoff' && h.dealer && h.officer && h.officerSig) {
+      if (h && h.kind === 'handoff' && h.dealer && h.officer) {
         mode = 'beneficiary'; handoff = h;
         if (h.rep) rep = h.rep;
         loadDraft();

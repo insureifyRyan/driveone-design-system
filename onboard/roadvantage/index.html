@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Dealer Enrollment · RoadVantage Pass-Through & Payment Setup</title>
+<title>Premier X · Road Vantage Enrollment</title>
 <meta name="description" content="Enter your dealership information once. We fill the Pass-Through Agreement, ACH authorization and W-9 for you, apply one signature to all of them, and let you send them back from your phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body>
 <header class="topbar">
   <div class="wrap topbar__inner">
-    <a class="brand" id="brand" href="./"><span class="brand__name">Premier X</span><span class="brand__sep">·</span><span class="brand__sub">Dealer Enrollment</span></a>
+    <a class="brand" id="brand" href="./"><span class="brand__name">Premier X</span><span class="brand__sep">·</span><span class="brand__sub">Road Vantage Enrollment</span></a>
     <div class="topbar__right">
       <div class="rep" id="repBadge" hidden>Your rep: <strong id="repBadgeName"></strong></div>
       <button type="button" class="topbar__save" id="saveLaterBtn" hidden>Save for later</button>
@@ -32,17 +32,16 @@
     <section class="step" data-step="0">
       <div id="welcomeOfficer">
         <h1>RoadVantage pass-through &amp; payment setup</h1>
-        <p class="lede">Three forms, one sign-up. Enter your dealership details once and we fill the <strong>Dealership Pass-Through Agreement</strong>, the <strong>ACH deposit authorization</strong> and the <strong>IRS W-9</strong> for you. You sign once, then send everything back from your phone.</p>
+        <p class="lede">Three forms, one sign-up. Enter your dealership details once and we fill the <strong>Dealership Pass-Through Agreement</strong>, the <strong>ACH deposit authorization</strong> and the <strong>IRS W-9</strong> for you. You sign once, then send everything back from your phone. Skip anything you do not have handy; it is simply left blank on the forms.</p>
         <div class="card card--soft">
           <h2 class="card__title">Have these handy</h2>
           <ul class="checklist">
             <li>Dealership legal name and address</li>
             <li>Federal EIN (or SSN if payments go to an individual)</li>
             <li>Bank routing and account number for deposits</li>
-            <li>A voided check (a photo from your phone is fine)</li>
-            <li>Name and title of the officer who will sign</li>
+              <li>Name and title of the officer who will sign</li>
           </ul>
-          <p class="muted">About five minutes.</p>
+          <p class="muted">About five minutes. Nothing is mandatory.</p>
         </div>
       </div>
       <div id="welcomeBeneficiary" hidden>
@@ -54,9 +53,8 @@
             <li>Your Social Security Number</li>
             <li>Your home address</li>
             <li>Bank routing and account number for deposits</li>
-            <li>A voided check (a photo from your phone is fine)</li>
-          </ul>
-          <p class="muted">About three minutes.</p>
+            </ul>
+          <p class="muted">About three minutes. Nothing is mandatory.</p>
         </div>
       </div>
       <div class="card">
@@ -71,8 +69,8 @@
       <h1>Dealership</h1>
       <p class="lede">This goes on all three documents.</p>
       <div class="field">
-        <label for="dealerLegalName">Legal business name <span class="req">*</span></label>
-        <input id="dealerLegalName" name="dealerLegalName" type="text" autocomplete="organization" required>
+        <label for="dealerLegalName">Legal business name</label>
+        <input id="dealerLegalName" name="dealerLegalName" type="text" autocomplete="organization">
         <p class="hint">Exactly as it appears on your tax return.</p>
       </div>
       <div class="field">
@@ -80,16 +78,16 @@
         <input id="dealerDba" name="dealerDba" type="text">
       </div>
       <div class="field">
-        <label for="dealerStreet">Street address <span class="req">*</span></label>
-        <input id="dealerStreet" name="dealerStreet" type="text" autocomplete="street-address" required>
+        <label for="dealerStreet">Street address</label>
+        <input id="dealerStreet" name="dealerStreet" type="text" autocomplete="street-address">
       </div>
       <div class="row">
-        <div class="field grow"><label for="dealerCity">City <span class="req">*</span></label><input id="dealerCity" name="dealerCity" type="text" autocomplete="address-level2" required></div>
-        <div class="field w-state"><label for="dealerState">State <span class="req">*</span></label><select id="dealerState" name="dealerState" autocomplete="address-level1" required></select></div>
-        <div class="field w-zip"><label for="dealerZip">ZIP <span class="req">*</span></label><input id="dealerZip" name="dealerZip" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
+        <div class="field grow"><label for="dealerCity">City</label><input id="dealerCity" name="dealerCity" type="text" autocomplete="address-level2"></div>
+        <div class="field w-state"><label for="dealerState">State</label><select id="dealerState" name="dealerState" autocomplete="address-level1"></select></div>
+        <div class="field w-zip"><label for="dealerZip">ZIP</label><input id="dealerZip" name="dealerZip" type="text" inputmode="numeric" autocomplete="postal-code"></div>
       </div>
       <div class="row">
-        <div class="field grow"><label for="dealerEmail">Email for this account <span class="req">*</span></label><input id="dealerEmail" name="dealerEmail" type="email" inputmode="email" autocomplete="email" required><p class="hint">Where RoadVantage sends deposit notices.</p></div>
+        <div class="field grow"><label for="dealerEmail">Email for this account</label><input id="dealerEmail" name="dealerEmail" type="email" inputmode="email" autocomplete="email"><p class="hint">Where RoadVantage sends deposit notices.</p></div>
         <div class="field grow"><label for="dealerPhone">Phone <span class="opt">optional</span></label><input id="dealerPhone" name="dealerPhone" type="tel" inputmode="tel" autocomplete="tel"></div>
       </div>
       <div class="field">
@@ -116,8 +114,8 @@
 
       <div id="payeeDealership">
         <div class="field">
-          <label for="taxClass">Federal tax classification <span class="req">*</span></label>
-          <select id="taxClass" name="taxClass" required>
+          <label for="taxClass">Federal tax classification</label>
+          <select id="taxClass" name="taxClass">
             <option value="">Select one</option>
             <option value="ccorp">C corporation</option>
             <option value="scorp">S corporation</option>
@@ -131,24 +129,24 @@
           </select>
           <p class="hint">This is W-9 box 3a. Not sure? Ask whoever files your taxes.</p>
         </div>
-        <div class="field" id="otherClassWrap" hidden><label for="otherClass">Describe the entity type <span class="req">*</span></label><input id="otherClass" name="otherClass" type="text"></div>
+        <div class="field" id="otherClassWrap" hidden><label for="otherClass">Describe the entity type</label><input id="otherClass" name="otherClass" type="text"></div>
         <div class="field" id="ptEntityWrap" hidden>
-          <label for="ptEntity">For the Pass-Through Agreement, treat the dealership as <span class="req">*</span></label>
+          <label for="ptEntity">For the Pass-Through Agreement, treat the dealership as</label>
           <select id="ptEntity" name="ptEntity"><option value="corporation">Corporation</option><option value="partnership">Partnership</option><option value="individual">Individual / sole proprietorship</option></select>
         </div>
         <div class="field" id="tinTypeWrap" hidden>
           <span class="label">Tax ID to use on the W-9</span>
           <div class="seg" role="radiogroup"><label><input type="radio" name="tinType" value="ein" checked><span>EIN</span></label><label><input type="radio" name="tinType" value="ssn"><span>SSN</span></label></div>
         </div>
-        <div class="field"><label for="ein" id="einLabel">Employer Identification Number (EIN) <span class="req">*</span></label><input id="ein" name="ein" type="text" inputmode="numeric" placeholder="12-3456789" autocomplete="off"></div>
+        <div class="field"><label for="ein" id="einLabel">Employer Identification Number (EIN)</label><input id="ein" name="ein" type="text" inputmode="numeric" placeholder="12-3456789" autocomplete="off"></div>
       </div>
 
       <div id="payeeIndividual" hidden>
-        <div class="field"><label for="indName" id="indNameLabel">Beneficiary's full legal name <span class="req">*</span></label><input id="indName" name="indName" type="text" autocomplete="off"><p class="hint">Exactly as it appears on the Social Security card.</p></div>
-        <div class="field"><label for="indEmail" id="indEmailLabel">Beneficiary's email <span class="req">*</span></label><input id="indEmail" name="indEmail" type="email" inputmode="email" autocomplete="off"></div>
+        <div class="field"><label for="indName" id="indNameLabel">Beneficiary's full legal name</label><input id="indName" name="indName" type="text" autocomplete="off"><p class="hint">Exactly as it appears on the Social Security card.</p></div>
+        <div class="field"><label for="indEmail" id="indEmailLabel">Beneficiary's email</label><input id="indEmail" name="indEmail" type="email" inputmode="email" autocomplete="off"></div>
 
         <div class="field" id="whereWrap">
-          <span class="label">Where is the beneficiary? <span class="req">*</span></span>
+          <span class="label">Where is the beneficiary?</span>
           <div class="choice-group" role="radiogroup">
             <label class="choice"><input type="radio" name="benWhere" value="here" checked><span class="choice__body"><strong>Here with me</strong><span>They enter their details and sign on this device.</span></span></label>
             <label class="choice"><input type="radio" name="benWhere" value="remote"><span class="choice__body"><strong>Somewhere else</strong><span>You sign the dealership portion now, then send them a link to add their SSN, bank account and signature.</span></span></label>
@@ -156,12 +154,12 @@
         </div>
 
         <div id="indDetails">
-          <div class="field"><label for="indSsn">Social Security Number <span class="req">*</span></label><input id="indSsn" name="indSsn" type="text" inputmode="numeric" placeholder="123-45-6789" autocomplete="off"></div>
-          <div class="field"><label for="indStreet">Home street address <span class="req">*</span></label><input id="indStreet" name="indStreet" type="text" autocomplete="off"></div>
+          <div class="field"><label for="indSsn">Social Security Number</label><input id="indSsn" name="indSsn" type="text" inputmode="numeric" placeholder="123-45-6789" autocomplete="off"></div>
+          <div class="field"><label for="indStreet">Home street address</label><input id="indStreet" name="indStreet" type="text" autocomplete="off"></div>
           <div class="row">
-            <div class="field grow"><label for="indCity">City <span class="req">*</span></label><input id="indCity" name="indCity" type="text" autocomplete="off"></div>
-            <div class="field w-state"><label for="indState">State <span class="req">*</span></label><select id="indState" name="indState"></select></div>
-            <div class="field w-zip"><label for="indZip">ZIP <span class="req">*</span></label><input id="indZip" name="indZip" type="text" inputmode="numeric" autocomplete="off"></div>
+            <div class="field grow"><label for="indCity">City</label><input id="indCity" name="indCity" type="text" autocomplete="off"></div>
+            <div class="field w-state"><label for="indState">State</label><select id="indState" name="indState"></select></div>
+            <div class="field w-zip"><label for="indZip">ZIP</label><input id="indZip" name="indZip" type="text" inputmode="numeric" autocomplete="off"></div>
           </div>
         </div>
         <p class="note">RoadVantage issues a 1099 to individual beneficiaries each year. The dealership officer and the beneficiary each sign.</p>
@@ -172,21 +170,15 @@
     <section class="step" data-step="3" hidden>
       <h1>Deposit account</h1>
       <p class="lede">Where RoadVantage should send payments by ACH. <span id="bankOwnerNote"></span></p>
-      <div class="field"><span class="label">Account type <span class="req">*</span></span>
+      <div class="field"><span class="label">Account type</span>
         <div class="seg" role="radiogroup"><label><input type="radio" name="acctType" value="checking" checked><span>Checking</span></label><label><input type="radio" name="acctType" value="savings"><span>Savings</span></label></div>
       </div>
-      <div class="field"><label for="acctName">Name on account <span class="req">*</span></label><input id="acctName" name="acctName" type="text" autocomplete="off"></div>
-      <div class="field"><label for="bankName">Bank or credit union <span class="req">*</span></label><input id="bankName" name="bankName" type="text" autocomplete="off"></div>
-      <div class="field"><label for="routing">Routing number (ABA) <span class="req">*</span></label><input id="routing" name="routing" type="text" inputmode="numeric" maxlength="9" autocomplete="off"><p class="hint">Nine digits, bottom left of a check.</p></div>
-      <div class="field"><label for="account">Account number <span class="req">*</span></label><input id="account" name="account" type="text" inputmode="numeric" autocomplete="off"></div>
-      <div class="field"><label for="accountConfirm">Confirm account number <span class="req">*</span></label><input id="accountConfirm" name="accountConfirm" type="text" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="acctName">Name on account</label><input id="acctName" name="acctName" type="text" autocomplete="off"></div>
+      <div class="field"><label for="bankName">Bank or credit union</label><input id="bankName" name="bankName" type="text" autocomplete="off"></div>
+      <div class="field"><label for="routing">Routing number (ABA)</label><input id="routing" name="routing" type="text" inputmode="numeric" maxlength="9" autocomplete="off"><p class="hint">Nine digits, bottom left of a check.</p></div>
+      <div class="field"><label for="account">Account number</label><input id="account" name="account" type="text" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="accountConfirm">Confirm account number</label><input id="accountConfirm" name="accountConfirm" type="text" inputmode="numeric" autocomplete="off"></div>
       <div class="field"><label for="depositNote">Deposit details <span class="opt">optional</span></label><input id="depositNote" name="depositNote" type="text" placeholder="e.g. Pass-through payments"></div>
-      <div class="field">
-        <span class="label">Voided check <span class="opt">recommended</span></span>
-        <p class="hint">RoadVantage asks for a copy of a voided check with the ACH form. Snap a photo or choose a file and we add it as a page.</p>
-        <label class="upload" for="voidedCheck"><input id="voidedCheck" name="voidedCheck" type="file" accept="image/*,application/pdf"><span class="upload__cta" id="uploadCta">Add voided check</span></label>
-        <div class="upload__preview" id="checkPreview" hidden><img id="checkPreviewImg" alt="Voided check preview"><div><span id="checkFileName"></span> <button type="button" class="link" id="checkRemove">Remove</button></div></div>
-      </div>
     </section>
 
     <!-- SECTION 4: Sign -->
@@ -196,12 +188,12 @@
 
       <div id="officerFields">
         <div class="row">
-          <div class="field grow"><label for="officerName">Dealership officer name <span class="req">*</span></label><input id="officerName" name="officerName" type="text" autocomplete="name"></div>
-          <div class="field grow"><label for="officerTitle">Title <span class="req">*</span></label><input id="officerTitle" name="officerTitle" type="text" placeholder="e.g. General Manager" autocomplete="organization-title"></div>
+          <div class="field grow"><label for="officerName">Dealership officer name</label><input id="officerName" name="officerName" type="text" autocomplete="name"></div>
+          <div class="field grow"><label for="officerTitle">Title</label><input id="officerTitle" name="officerTitle" type="text" placeholder="e.g. General Manager" autocomplete="organization-title"></div>
         </div>
         <div class="field">
-          <label for="effectiveDate">Agreement effective date <span class="req">*</span></label>
-          <input id="effectiveDate" name="effectiveDate" type="date" required>
+          <label for="effectiveDate">Agreement effective date</label>
+          <input id="effectiveDate" name="effectiveDate" type="date">
           <p class="hint">Normally today. RoadVantage assigns the date if the agreement arrives later.</p>
         </div>
       </div>
@@ -216,7 +208,7 @@
       </div>
 
       <div class="field" id="sigOfficerWrap">
-        <span class="label">Signature of dealership officer <span class="req">*</span></span>
+        <span class="label">Signature of dealership officer</span>
         <div class="pad" id="padOfficer" data-name-from="officerName">
           <div class="pad__tabs" role="tablist"><button type="button" class="is-active" data-mode="draw">Draw</button><button type="button" data-mode="type">Type</button></div>
           <canvas aria-label="Signature pad"></canvas>
@@ -227,7 +219,7 @@
       </div>
 
       <div class="field" id="sigBeneficiaryWrap" hidden>
-        <span class="label">Signature of <span id="sigBeneficiaryName">beneficiary</span> <span class="req">*</span></span>
+        <span class="label">Signature of <span id="sigBeneficiaryName">beneficiary</span></span>
         <p class="hint">Goes on the W-9, the ACH authorization and the beneficiary line of the Pass-Through Agreement.</p>
         <div class="pad" id="padBeneficiary" data-name-from="indName">
           <div class="pad__tabs" role="tablist"><button type="button" class="is-active" data-mode="draw">Draw</button><button type="button" data-mode="type">Type</button></div>
@@ -307,7 +299,7 @@
 <div class="sheet" id="saveSheet" hidden>
   <div class="sheet__box">
     <h2>Continue on another device</h2>
-    <p class="small">Send yourself or a colleague this link to pick up where you left off. For security it does not include tax ID, account numbers, the voided check or signatures. Those are re-entered when you resume.</p>
+    <p class="small">Send yourself or a colleague this link to pick up where you left off. For security it does not include tax ID, account numbers or signatures. Those are re-entered when you resume.</p>
     <div class="out" id="saveLink"></div>
     <div class="btns">
       <button type="button" class="btn btn--primary" id="saveShare" hidden>Share…</button>

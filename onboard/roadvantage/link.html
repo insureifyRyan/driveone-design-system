@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Rep link builder · RoadVantage enrollment</title>
+<title>Premier X · Road Vantage Enrollment · Rep link</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <style>body{padding-bottom:40px}.sa{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px}.sa input{padding:8px;min-height:40px;font-size:14px}.sa-head{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}@media(max-width:480px){.sa{grid-template-columns:1fr 1fr}.sa input:first-child{grid-column:1/-1}}</style>
 </head>
 <body>
-<header class="topbar"><div class="wrap topbar__inner"><a class="brand" id="brand" href="./"><span class="brand__name">Premier X</span><span class="brand__sep">·</span><span class="brand__sub">Rep tools</span></a></div></header>
+<header class="topbar"><div class="wrap topbar__inner"><a class="brand" id="brand" href="./"><span class="brand__name">Premier X</span><span class="brand__sep">·</span><span class="brand__sub">Road Vantage Enrollment · Rep tools</span></a></div></header>
 <main class="wrap">
   <h1>Build your enrollment link</h1>
   <p class="lede">Put your name on the link so the dealer knows who to send the finished documents to. Then text or email it.</p>
@@ -42,7 +42,7 @@
 </main>
 <script>
 const $ = s => document.querySelector(s);
-const placeLogo = h => { $('#brand').innerHTML = h + '<span class="brand__sep">·</span><span class="brand__sub">Rep tools</span>'; };
+const placeLogo = h => { $('#brand').innerHTML = h + '<span class="brand__sep">·</span><span class="brand__sub">Road Vantage Enrollment · Rep tools</span>'; };
 fetch('brand/premier-x.png', { method: 'HEAD' }).then(r => { if (!r.ok || !/image/.test(r.headers.get('content-type') || '')) throw 0; placeLogo('<img src="brand/premier-x.png" alt="Premier X">'); }).catch(() => fetch('brand/premier-x.svg').then(r => r.text()).then(placeLogo).catch(() => {}));
 const ids = ['rep','email','phone','dealer','code'];
 const KEY = 'rv-rep-link';

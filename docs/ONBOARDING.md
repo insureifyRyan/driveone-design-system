@@ -14,13 +14,18 @@ onboard/roadvantage/
   vendor/         pdf-lib 1.17.1, vendored so the page has no CDN dependency
 ```
 
-Branded **Premier X**. The SVG in `brand/` is a drawn approximation of the logo; add the
+Branded **Premier X**, header reads "Premier X · Road Vantage Enrollment". The SVG in `brand/` is a drawn approximation of the logo; add the
 official PNG as `brand/premier-x.png` and both pages pick it up with no other change.
 
 `npm run publish:static` copies `onboard/` into `public/onboard/`, so on Vercel the flow is
 served at `/onboard/roadvantage/` and the rep tool at `/onboard/roadvantage/link.html`.
 
 ## How it works for the dealer
+
+Nothing is mandatory. Every field can be skipped and the form never blocks; a skipped answer
+is simply left blank on the PDF for the rep or RoadVantage to complete. The review step marks
+skipped answers *left blank*. The only nudge is a note when the two account-number entries
+differ, and it does not block either.
 
 1. **Dealership.** Legal name, DBA, address, email, phone, optional RoadVantage dealership code.
 2. **Payee.** Who receives pass-through payments.
@@ -29,9 +34,8 @@ served at `/onboard/roadvantage/` and the rep tool at `/onboard/roadvantage/link
    *Here with me* (they add SSN and home address now and sign on the same device) or
    *Somewhere else* (the officer signs the dealership portion only, then sends them a
    signing link; see Hand-off below). The W-9 and the deposit account are that person's.
-3. **Bank.** Checking or savings, name on account, bank, routing (ABA checksum validated),
-   account number entered twice, optional photo of a voided check. The photo is re-encoded
-   as JPEG at a maximum of 1600 px and appended to the ACH form as its own page.
+3. **Bank.** Checking or savings, name on account, bank, routing, account number entered
+   twice. RoadVantage's request for a voided check is handled outside this flow.
 4. **Sign.** Officer name and title, effective date, a list of what is being signed with links
    to the blank forms and the Schedule A table if the rep set one, a signature pad with
    *Draw* (finger or mouse) and *Type* (name rendered in a handwriting face) tabs, and an
@@ -51,8 +55,8 @@ SSN, routing and account numbers, signatures and uploads are never stored.
 *Save for later* in the header (steps 1 to 4) produces a link ending in `#r=…` that holds
 the answers so far, the current step, the rep and Schedule A, compressed into the URL
 fragment. Fragments are never sent to the server. For security the link leaves out the EIN,
-SSN, routing and account numbers, the voided check and signatures; the resumed page says so
-and re-asks for them before building. Works in both officer and beneficiary modes.
+SSN, routing and account numbers and signatures; the resumed page says so
+and shows them blank on resume. Works in both officer and beneficiary modes.
 
 ## Hand-off to a remote beneficiary
 
@@ -84,7 +88,6 @@ Nothing is stored on a server, so if the link is lost the officer runs their par
 | EIN or SSN | beneficiary TIN | | Part I |
 | Individual name, SSN, address | beneficiary section | Authorized Name, Name on Account, email | Lines 1, 5, 6, Part I SSN |
 | Bank details | | account type, name, bank, routing, account, details | |
-| Voided check | | appended page | |
 | Officer name and title | Printed Name/Title | Authorized Name/Title | |
 | Effective date | made effective as of, DATE | Date | Date |
 | Officer signature | DEALERSHIP signature; beneficiary signature (dealership mode) | Signature | Sign Here |

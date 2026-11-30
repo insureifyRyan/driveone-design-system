@@ -133,3 +133,6 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
 .sheet__box{background:#fff;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:680px}
 .sheet__box h2{margin-bottom:6px} .sheet__box .link{display:block;margin:14px auto 0}
 @media (min-width:600px){.sheet{align-items:center}.sheet__box{border-radius:18px;margin:0 16px}}
+.blank{color:var(--legal);font-style:italic}
+.error{color:var(--muted)}
+.field.is-invalid input,.field.is-invalid select{border-color:var(--cyan)}

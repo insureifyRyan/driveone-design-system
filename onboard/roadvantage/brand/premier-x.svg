@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 300" role="img" aria-label="Premier X">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" role="img" aria-label="Premier X">
   <defs>
     <linearGradient id="pxg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1A9AD3"/><stop offset=".45" stop-color="#0C6FA6"/><stop offset=".55" stop-color="#5FC3EA"/><stop offset="1" stop-color="#0E86C3"/>
+      <stop offset="0" stop-color="#1A9AD3"/><stop offset=".48" stop-color="#0C6FA6"/><stop offset=".52" stop-color="#4FBCE8"/><stop offset="1" stop-color="#0E86C3"/>
     </linearGradient>
   </defs>
-  <text x="0" y="238" font-family="'Inter Tight','Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="236" letter-spacing="10" fill="#0A0A0A">PREMIER</text>
-  <g transform="translate(885 40)">
-    <polygon points="0,0 52,0 290,250 238,250" fill="url(#pxg)"/>
-    <polygon points="290,0 238,0 0,250 52,250" fill="url(#pxg)"/>
-    <polygon points="18,0 40,0 268,250 246,250" fill="#fff" opacity=".9"/>
-    <polygon points="230,0 258,0 262,0 34,250 6,250" fill="#fff" opacity=".9"/>
-    <polygon points="4,0 20,0 258,250 242,250" fill="url(#pxg)"/>
-    <polygon points="246,0 262,0 24,250 8,250" fill="url(#pxg)"/>
-    <polygon points="300,-10 322,-10 44,250 22,250" fill="url(#pxg)" opacity=".85"/>
+  <text x="0" y="240" textLength="1030" lengthAdjust="spacingAndGlyphs" font-family="'Inter Tight','Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="236" fill="#0A0A0A">PREMIER</text>
+  <g transform="translate(1080 30)">
+    <!-- back stroke: top-right to bottom-left, open outline like a road -->
+    <polygon points="248,0 300,0 60,250 8,250" fill="url(#pxg)"/>
+    <polygon points="262,14 282,14 52,236 32,236" fill="#fff"/>
+    <!-- front stroke: top-left to bottom-right, solid with a centre lane line -->
+    <polygon points="0,0 52,0 300,250 248,250" fill="url(#pxg)"/>
+    <polygon points="22,0 30,0 278,250 270,250" fill="#fff" opacity=".85"/>
   </g>
 </svg>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rep link builder · RoadVantage enrollment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>body{padding-bottom:40px}.out{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:12px;font-size:.9rem;word-break:break-all;color:var(--ink)}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1 1 calc(50% - 5px);white-space:nowrap;padding:0 12px}</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar__inner"><div class="brand"><span class="brand__mark"></span><span class="brand__name">DriveOne</span><span class="brand__sep">·</span><span class="brand__sub">Rep tools</span></div></div></header>
+<main class="wrap">
+  <h1>Build your enrollment link</h1>
+  <p class="lede">Put your name on the link so the dealer knows who to send the finished documents to. Then text or email it.</p>
+  <form id="f" autocomplete="on">
+    <div class="field"><label for="rep">Your name <span class="req">*</span></label><input id="rep" type="text" autocomplete="name" required></div>
+    <div class="field"><label for="email">Your email <span class="req">*</span></label><input id="email" type="email" autocomplete="email" required><p class="hint">The dealer’s “Email your rep” button goes here.</p></div>
+    <div class="field"><label for="phone">Your phone <span class="opt">optional</span></label><input id="phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="dealer">Dealership legal name <span class="opt">optional</span></label><input id="dealer" type="text"><p class="hint">Pre-fills their first field.</p></div>
+    <div class="field"><label for="code">RoadVantage dealership code <span class="opt">optional</span></label><input id="code" type="text"></div>
+  </form>
+  <div class="card">
+    <h2 class="card__title">Link</h2>
+    <div class="out" id="out"></div>
+    <div class="btns">
+      <button type="button" class="btn btn--primary" id="copy">Copy link</button>
+      <button type="button" class="btn" id="share" hidden>Share…</button>
+      <a class="btn" id="mail">Email it</a>
+      <a class="btn" id="sms">Text it</a>
+    </div>
+  </div>
+  <p class="muted small">Your details are remembered on this device so the next link is one tap.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const ids = ['rep','email','phone','dealer','code'];
+const KEY = 'rv-rep-link';
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k of ['rep','email','phone']) if (saved[k]) $('#'+k).value = saved[k]; } catch {}
+const base = new URL('./', location.href).href;
+function build() {
+  const p = new URLSearchParams();
+  for (const k of ids) { const v = $('#'+k).value.trim(); if (v) p.set(k, v); }
+  const url = base + (p.toString() ? '?' + p.toString() : '');
+  $('#out').textContent = url;
+  const dealer = $('#dealer').value.trim();
+  const msg = `Hi${dealer ? ' ' + dealer : ''}, here is the link to complete your RoadVantage enrollment. It fills the pass-through agreement, ACH form and W-9 from one form and takes about five minutes: ${url}`;
+  $('#mail').href = `mailto:?subject=${encodeURIComponent('RoadVantage enrollment link')}&body=${encodeURIComponent(msg)}`;
+  $('#sms').href = `sms:?&body=${encodeURIComponent(msg)}`;
+  $('#share').hidden = !navigator.share;
+  $('#share').onclick = () => navigator.share({ title: 'RoadVantage enrollment', text: msg }).catch(() => {});
+  try { localStorage.setItem(KEY, JSON.stringify({ rep: $('#rep').value, email: $('#email').value, phone: $('#phone').value })); } catch {}
+  return url;
+}
+$('#f').addEventListener('input', build);
+$('#copy').addEventListener('click', async () => { const u = build(); try { await navigator.clipboard.writeText(u); $('#copy').textContent = 'Copied!'; setTimeout(() => $('#copy').textContent = 'Copy link', 1500); } catch { prompt('Copy this link', u); } });
+build();
+</script>
+</body>
+</html>

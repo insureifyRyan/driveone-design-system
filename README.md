@@ -36,6 +36,9 @@ n8n/
   workflows/                  Four importable workflow JSON files.
 
 preview/                      Review gallery plus sample-data previews.
+onboard/roadvantage/          Dealer enrollment: one form fills and signs the RoadVantage
+                              pass-through agreement, ACH authorization and W-9. See
+                              docs/ONBOARDING.md.
 scripts/check.mjs             Pre-send guard. Run it before every launch.
 docs/                         Open items, n8n setup, data contract.
 ```

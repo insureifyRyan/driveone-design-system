@@ -58,6 +58,28 @@ Every DriveOne Direct campaign, ad set, pixel and custom audience lives on `8333
 Calling `list_meta_custom_audiences` without the account id returns "0 audiences", which reads
 like the audience was deleted. It was not. It is on the other account.
 
+**State as of 30 Nov 2026: 19 days dark. Traffic settled at the lower level.**
+
+Nothing delivered since 11 Nov. Cap not reset, campaign state unchanged for three weeks.
+
+**The step-down is settled: 74, 92, 80 across three consecutive Sundays.** Traffic fell from
+roughly 270 to 330 on a dark Sunday in late Oct to roughly 74 to 92 in mid Nov and has held there.
+Not collapsing. Do not re-derive this each week.
+
+**Seasonality looks like a smaller factor than feared.** A 23 Nov prediction that Thanksgiving
+weekend (29 Nov) would read low came in at **80, mid-band, not the lowest of the three**. That is a
+small point against seasonality explaining the step-down. Watch December for a genuine holiday
+lull; do not overclaim from one weekend either way.
+
+**The DOD audience proxy is now visibly dead as evidence:** +1,200, +1,000, +700, +200, **+100**
+(13,300). Exactly the roll-off predicted on 23 Nov. Report the number, draw nothing from it.
+
+**Reporting cadence.** With the account static the weekly report had become near-identical each
+Monday, so Ryan was offered a switch to change-only emails plus a monthly summary, with the
+weekly check still running underneath. Until he answers, keep emailing weekly: **silence from this
+routine must never be how he learns nothing is happening.** Keep the report proportional to the
+news.
+
 **State as of 23 Nov 2026: traffic fall flattened. The audience proxy is no longer valid.**
 
 **Still dark, 12 days** (last delivery 11 Nov). Cap not reset, nothing in the account changed.
@@ -422,7 +444,7 @@ Meta's reporting feed runs roughly two days behind.
 
 | Audience | ID | Size |
 |---|---|---|
-| DOD (website) | `120248478043290575` | 1,000 (27 Aug), 1,300 (31 Aug), 1,600 (2 Sep), 2,100 (7 Sep), 3,200 (14 Sep), 4,400 (21 Sep), 5,000 (28 Sep), 6,500 (5 Oct), 8,400 (12 Oct), 9,000 (19 Oct), 10,200 (26 Oct), 11,300 (2 Nov), 12,300 (9 Nov), 13,000 (16 Nov), **13,200 (23 Nov)** |
+| DOD (website) | `120248478043290575` | 1,000 (27 Aug), 1,300 (31 Aug), 1,600 (2 Sep), 2,100 (7 Sep), 3,200 (14 Sep), 4,400 (21 Sep), 5,000 (28 Sep), 6,500 (5 Oct), 8,400 (12 Oct), 9,000 (19 Oct), 10,200 (26 Oct), 11,300 (2 Nov), 12,300 (9 Nov), 13,000 (16 Nov), 13,200 (23 Nov), **13,300 (30 Nov)** |
 | Instagram page engagement 365 days | `120248684422660575` | 1,000 (display floor) |
 | Facebook Page Engagement 365 Days | `120248684420180575` | 1,000 (display floor) |
 

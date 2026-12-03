@@ -16,6 +16,23 @@ Published artifact: https://claude.ai/artifact/WCXBksKfHQsAa7cxuXqeeN
 
 ## Section order (results first, then large to small)
 
+00. What the program has brought in (added 3 Dec 2026, Ryan: "take credit"
+   for Capture's results, simplified). Four tiles only: owners emailed
+   10,256, came onto the lot 163, service visits 233 (41 repeat), estimated
+   service revenue $109,568 (233 x the store's confirmed $470.25 average gross
+   per completed RO). Then three bullets on what happens to those visitors in
+   this program (in the series / Powertrain Plus could reach / next camera
+   report). Source: Capture's Western New York case study and the
+   reconciliation workbook (Ford and Jeep tabs overlap: Jeep emails are a
+   subset of Ford's 10,256; count people once). Keep the fine print: camera
+   reads, one per person per day, employee excluded, revenue is an estimate
+   assuming one RO per visit day, gross not profit. The workbook's "Distinct
+   repair orders" column is 0 for everyone, so there is NO RO-level revenue:
+   never present the estimate as actual sales. Only replace it with real
+   dollars when the store sends RO totals for the visitors' VINs.
+   The old "What the lot cameras showed" section (832 plate reads, 584 visit
+   days, funnel table, weekly chart) was removed: 584 double-counted the Ford
+   and Jeep overlap and included the employee.
 0. How the emails are doing. Added 20 Nov 2026 at Ryan's request for a
    performance report: four tiles (people emailed, delivered %, clicked to
    price, contracts sold), one table per audience (people, emails, delivered %,

@@ -1,0 +1,325 @@
+<title>Ferrario Ford Program Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: one quiet document column, dealer navy header band, red rules as the only accent. */
+  :root {
+    --bg: #FFFFFF; --fg: #1C1D1F; --muted: #5F6B7A; --rule: #E3E7EC; --soft: #F4F6F9;
+    --navy: #0B1B3F; --on-navy: #FFFFFF; --red: #D81E24; --red-deep: #9E1318;
+    --ok: #1F7A4D; --warn: #B4600F;
+    --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --body: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0F1420; --fg: #E8ECF2; --muted: #9AA7B8; --rule: #26304A; --soft: #161D2E;
+    --navy: #0B1B3F; --on-navy: #FFFFFF; --red: #FF4B52; --red-deep: #FF6B70; --ok: #4CC38A; --warn: #E8A04A; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0F1420; --fg: #E8ECF2; --muted: #9AA7B8; --rule: #26304A; --soft: #161D2E;
+    --navy: #0B1B3F; --on-navy: #FFFFFF; --red: #FF4B52; --red-deep: #FF6B70; --ok: #4CC38A; --warn: #E8A04A; color-scheme: dark }
+
+  body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); margin: 0; }
+  .band { background: var(--navy); color: var(--on-navy); }
+  .wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px; }
+  header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-block: 30px 26px; }
+  .mark { line-height: .86; }
+  .mark .l1 { font: italic 800 44px/.86 var(--display); letter-spacing: .5px; }
+  .mark .l2 { font: italic 800 26px/.9 var(--display); letter-spacing: 3px; margin-top: 4px; }
+  .mark .bar { height: 4px; width: 100%; background: var(--red); margin-top: 8px; }
+  .provider { text-align: right; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; opacity: .85; }
+  .provider b { display: block; font: 700 20px/1 var(--body); letter-spacing: 0; text-transform: none; margin-top: 4px; }
+  .provider b span { font-weight: 400; }
+  .title { border-top: 1px solid var(--rule); }
+  .eyebrow { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--red-deep); font-weight: 700; }
+  h1 { font: 700 28px/1.2 var(--body); margin: 6px 0 4px; text-wrap: balance; }
+  h2 { font: 700 19px/1.3 var(--body); margin: 0 0 10px; text-wrap: balance; }
+  h3 { font: 600 15px/1.3 var(--body); margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0; }
+  section { padding-block: 22px; border-top: 1px solid var(--rule); }
+  section.first { border-top: 0; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .lead { font-size: 16.5px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  thead th:first-child, td:first-child { padding-left: 0; }
+  thead th:last-child, td:last-child { padding-right: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .tile { background: var(--soft); padding: 16px 18px; border-top: 3px solid var(--navy); min-width: 0; }
+  .tile .n { font: 700 30px/1 var(--body); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .tile .k { font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .tile .d { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; border: 1px solid currentColor; }
+  .pill.live { color: var(--ok); }
+  .pill.ramp { color: var(--warn); }
+  .pill.pause { color: var(--warn); }
+  tr.total td { font-weight: 600; border-bottom: 0; }
+  .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .grid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  td.aud { white-space: nowrap; }
+  @media print { th, td { padding: 7px 6px; font-size: 12.5px; } th { font-size: 10px; letter-spacing: .6px; } .scroll, table, .tile, .note { break-inside: avoid; } h2, h3 { break-after: avoid; } section.proposal { break-before: page; } }
+  ul { margin: 0 0 12px; padding-left: 20px; max-width: 70ch; }
+  li { margin-bottom: 6px; }
+  .note { background: var(--soft); border-left: 3px solid var(--red); padding: 12px 16px; margin: 14px 0; max-width: 70ch; }
+  .fine { font-size: 12.5px; color: var(--muted); }
+  footer .wrap { padding-block: 18px 30px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); }
+  @media (max-width: 480px) { .mark .l1 { font-size: 36px } h1 { font-size: 24px } .provider { text-align: left } }
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="mark" aria-label="Ferrario Ford">
+      <div class="l1">FERRARIO</div>
+      <div class="l2">FORD</div>
+      <div class="bar"></div>
+    </div>
+    <div class="provider">Vehicle service contract program<br>in partnership with<b>drive<span>one</span></b></div>
+  </div>
+</header>
+
+<div class="wrap title">
+  <div class="eyebrow">Monthly program report</div>
+  <h1>Where the Ferrario Ford service contract program stands</h1>
+  <p class="sub">Prepared for Ferrario Ford, 2472 Corning Rd, Elmira NY. Figures as of Thursday 3 December 2026.</p>
+</div>
+
+<div class="wrap">
+  <section class="first">
+    <div class="eyebrow">What the program has brought in</div>
+    <h2>163 local owners came in for service, worth an estimated $109,568</h2>
+    <p class="lead">Before the service contract emails began, Capture Data Services emailed 10,256 local vehicle owners on Ferrario's behalf between 13 June and 25 August, then used the lot cameras to see who came in. By 2 November, 163 of them had brought a vehicle onto the lot, on 233 separate days. Those 163 are the Recall group in this program, and they are now being offered a service contract on their own vehicle.</p>
+    <div class="grid g4">
+      <div class="tile"><div class="n">10,256</div><div class="k">Owners emailed</div><div class="d">13 June to 25 August.</div></div>
+      <div class="tile"><div class="n">163</div><div class="k">Came onto the lot</div><div class="d">1.6% of owners emailed.</div></div>
+      <div class="tile"><div class="n">233</div><div class="k">Service visits</div><div class="d">41 people came back on more than one day.</div></div>
+      <div class="tile"><div class="n">$109,568</div><div class="k">Estimated service revenue</div><div class="d">233 visits at your $470.25 average repair order.</div></div>
+    </div>
+    <h3 style="margin-top:20px">What happens to them next</h3>
+    <ul>
+      <li><strong>31 are in the service contract emails now.</strong> They are the visitors whose vehicle is recent enough for Platinum and who are not already being emailed as your service customers. Every one of them has had five emails, including the $0 deductible and 0% payment plan.</li>
+      <li><strong>68 more could be quoted with Powertrain Plus.</strong> Most of this group drive older vehicles, a median of 2012, which Platinum cannot cover. The proposal below would reach them.</li>
+      <li><strong>The next camera report adds to this.</strong> When Capture sends its next reconciliation, new visitors are quoted and added automatically.</li>
+    </ul>
+    <p class="fine">Visits are counted from plate-camera reads, once per person per day, from each person's first email through 2 November. One recipient the store identified as an employee is excluded, with all 64 of their visit days. Revenue applies the store's confirmed $470.25 average gross per completed repair order and assumes one completed repair order per visit day: it is an estimate of gross service revenue, not profit, and not an itemized repair-order reconciliation. A camera read shows the vehicle was on the lot; it does not show why.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">First three weeks</div>
+    <h2>How the service contract emails are doing</h2>
+    <p class="lead">The first emails went out on Thursday 12 November. By 3 December, 3,192 emails had reached 1,168 people across the three groups. Delivery is strong and nobody has bought yet. The two emails that usually sell, the $0 deductible at Ferrario and the 0% payment plan, have now reached 185 people, so the next few weeks are the first real read on sales.</p>
+    <div class="grid g4">
+      <div class="tile"><div class="n">1,168</div><div class="k">People emailed</div><div class="d">3,192 emails since 12 November.</div></div>
+      <div class="tile"><div class="n">97%</div><div class="k">Delivered</div><div class="d">Dead or mistyped addresses are removed automatically.</div></div>
+      <div class="tile"><div class="n">8</div><div class="k">Clicked through to their price</div><div class="d">Nobody has started checkout yet.</div></div>
+      <div class="tile"><div class="n">0</div><div class="k">Contracts sold</div><div class="d">185 people have now seen the 0% payment plan.</div></div>
+    </div>
+    <div class="scroll" style="margin-top:18px">
+    <table>
+      <thead><tr><th>Audience</th><th class="num">People</th><th class="num">Emails</th><th class="num">Delivered</th><th class="num">Bad addresses</th><th class="num">Spam reports</th><th class="num">Opt-outs</th></tr></thead>
+      <tbody>
+        <tr><td class="aud"><strong>Service drive</strong></td><td class="num">824</td><td class="num">2,184</td><td class="num">96%</td><td class="num">52</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td class="aud"><strong>Recall visitors</strong></td><td class="num">32</td><td class="num">156</td><td class="num">99%</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td class="aud"><strong>Drive-by</strong> <span class="pill pause">Paused</span></td><td class="num">312</td><td class="num">852</td><td class="num">97%</td><td class="num">21</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr class="total"><td class="aud">All groups</td><td class="num">1,168</td><td class="num">3,192</td><td class="num">97%</td><td class="num">74</td><td class="num">6</td><td class="num">6</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 style="margin-top:20px">What this tells us</h3>
+    <ul>
+      <li><strong>Sales are still ahead.</strong> Most people are four to six emails into a ten-email series, and the strongest offers have only just landed for most of the list.</li>
+      <li><strong>The lists are clean.</strong> About 6% of addresses on file no longer work; each is removed the first time it fails.</li>
+      <li><strong>Complaints stay low.</strong> Six people out of 1,168 marked an email as spam and six unsubscribed. All are off every list for good.</li>
+      <li><strong>The drive-by group stays paused.</strong> The 312 already emailed are finishing their series; no new drive-by owners are added until the remaining addresses are checked.</li>
+    </ul>
+    <p class="fine">Eight people clicked the price button. Clicks that arrive within a minute of delivery are usually workplace email filters checking links, so the number of people who actually looked at their price may be a little lower.</p>
+
+    <h3 style="margin-top:20px">Next two weeks</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>When</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>From Tue 8 Dec</td><td>The first customers get email 6: what the coverage actually pays for.</td></tr>
+        <tr><td>From Tue 15 Dec</td><td>Email 7: why this is not the extended-warranty call everyone hangs up on.</td></tr>
+        <tr><td>Through mid-December</td><td>The last 258 service drive customers receive their first email.</td></tr>
+        <tr><td>Each week</td><td>New service visits are quoted and added automatically as Capture sends them.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note"><strong>One thing that helps.</strong> If a customer tells your service desk they already have a service contract, from you or anywhere else, and it is not recorded in your system, forward their name or email to DriveOne. They come off every list the same day.</div>
+  </section>
+
+  <section class="proposal">
+    <div class="eyebrow">A proposal for Ferrario Ford</div>
+    <h2>Two programs that would reach the customers we cannot quote today</h2>
+    <p class="lead">Platinum covers vehicles up to 12 model years old and stops at the F-150 class. That leaves real customers out. Of the service drive customers we can email, <strong>151, about one in eight, receive nothing at all</strong>, because their vehicle is too old or too heavy for Platinum. Another 109 recall visitors are in the same position. Two additional programs would let us put a real price in front of 219 of them, and the gap reopens with every weekly load of new service visits.</p>
+    <div class="grid g4">
+      <div class="tile"><div class="n">219</div><div class="k">Customers we could quote</div><div class="d">149 service drive, 70 recall visitors. None are being emailed today.</div></div>
+      <div class="tile"><div class="n">214</div><div class="k">Fit Powertrain Plus</div><div class="d">Older and higher-mileage vehicles, up to 25 model years and 250,000 miles.</div></div>
+      <div class="tile"><div class="n">29</div><div class="k">Heavy trucks</div><div class="d">F-250 and up, RAM and GM 2500 and up. 24 from your service drive.</div></div>
+      <div class="tile"><div class="n">1 in 8</div><div class="k">Service customers left out</div><div class="d">The share of each weekly service load that Platinum cannot quote.</div></div>
+    </div>
+    <div class="scroll" style="margin-top:18px">
+    <table>
+      <thead><tr><th>Audience</th><th class="num">Not quoted today</th><th class="num">Powertrain Plus</th><th class="num">Heavy truck</th><th class="num">Either program</th></tr></thead>
+      <tbody>
+        <tr><td class="aud"><strong>Service drive</strong></td><td class="num">151</td><td class="num">146</td><td class="num">24</td><td class="num">149</td></tr>
+        <tr><td class="aud"><strong>Recall visitors</strong></td><td class="num">109</td><td class="num">68</td><td class="num">5</td><td class="num">70</td></tr>
+        <tr class="total"><td class="aud">Total</td><td class="num">260</td><td class="num">214</td><td class="num">29</td><td class="num">219</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine" style="margin-top:8px">Counts only people we can email: a working address, no contract on file, not opted out, not already in a Platinum series. The drive-by list is left out because it is paused. Most one-ton trucks fit both programs, so "Either program" is less than the two columns added together. Recall visitor mileage is estimated from model year, as the camera record carries no odometer reading; a further 38 recall visitors in 2002 to 2009 vehicles would also qualify if their real mileage is under 250,000.</p>
+
+    <h3 style="margin-top:20px">1. Powertrain Plus, for older and high-mileage vehicles</h3>
+    <ul>
+      <li><strong>What it covers.</strong> The parts that cost the most to fix: engine, transmission and transfer case. Administered by Ascent Administration Services, the same administrator as Platinum.</li>
+      <li><strong>Who it fits.</strong> Cars, SUVs and pickups up to one ton, up to 25 model years old and up to 250,000 miles at sale. The service drive customers it would reach average a 2014 model with about 129,000 miles.</li>
+      <li><strong>Why it suits your drive.</strong> The deductible is $0 when the repair is done at Ferrario Ford, and customers within 50 miles of the store bring covered repairs back to your service department.</li>
+      <li><strong>Price point.</strong> Terms from 12 months or 12,000 miles up to 60 months or 60,000 miles, at a lower price than Platinum. It is also a natural second offer for the 1,002 Platinum customers in the series who do not buy at the Platinum price.</li>
+    </ul>
+    <p class="fine">Claim limits apply per component. Commercial-use, modified and salvage-title vehicles are excluded, as are diesel trucks with the CP4 fuel pump and a short list of exotic and performance models.</p>
+
+    <h3 style="margin-top:20px">2. A heavy truck program, above the F-150 class</h3>
+    <ul>
+      <li><strong>Who it fits.</strong> F-250, F-350 and Super Duty, RAM 2500 and 3500, Silverado and Sierra 2500 and 3500, and larger. Today these customers are removed from every list before anything is sent.</li>
+      <li><strong>What we see.</strong> 24 heavy trucks on your service drive, all 2014 or newer, 3 of them above one ton. These are some of the most expensive vehicles to repair that come through your service department.</li>
+      <li><strong>Why a separate program.</strong> Diesel trucks with the CP4 fuel pump are excluded from Powertrain Plus, and trucks above one ton fit neither product. A heavy truck program closes that gap.</li>
+    </ul>
+
+    <h3 style="margin-top:20px">What we are asking</h3>
+    <p>Approval to add both programs to the Ferrario Ford program on the same terms as Platinum: co-branded emails from your service address, online checkout, the $0 deductible at your store, and every sale posted to Ferrario Ford as the selling dealer. Once approved, DriveOne adds both to your rating, quotes these customers and gives each program its own email series. No new list or setup work is needed from the store.</p>
+    <div class="note"><strong>Planning range.</strong> At the same 1% to 2% benchmark used below, today's 219 customers would produce about 2 to 4 contracts over a full ten-email series. The bigger value is ongoing: roughly one in eight of every future weekly service load would get an offer instead of nothing.</div>
+  </section>
+
+  <section>
+    <h2>Where those people are now</h2>
+    <p class="lead">Three groups are in the program, each with its own quote, its own email series and its own pace. Every person gets a real price for their own vehicle before the first email goes out.</p>
+    <div class="grid">
+      <div class="tile"><div class="n">1,926</div><div class="k">Drive-by owners with a VIN</div><div class="d">All quoted. 654 recent enough to be eligible; 312 emailed before new sends paused.</div></div>
+      <div class="tile"><div class="n">1,064</div><div class="k">Service drive customers</div><div class="d">824 emailed so far; the last 258 get their first email by mid-December.</div></div>
+      <div class="tile"><div class="n">163</div><div class="k">Recall visitors</div><div class="d">All quoted. 31 eligible and not already in another group, all in the series.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The three audiences</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Audience</th><th>Who they are</th><th class="num">On the list</th><th class="num">Eligible</th><th class="num">Quoted</th><th>Emails</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Service drive</strong></td>
+          <td>Customers with a service visit in your records and no service contract on file. Quotes created from the visit.</td>
+          <td class="num">1,244</td><td class="num">1,064</td><td class="num">1,098</td>
+          <td>Started 12 Nov. 824 emailed so far; the last 258 by mid-December</td>
+          <td><span class="pill live">Live</span></td>
+        </tr>
+        <tr>
+          <td><strong>Recall visitors</strong></td>
+          <td>People Capture emailed whose vehicle the lot cameras then recorded on the premises. No quote existed.</td>
+          <td class="num">163</td><td class="num">56</td><td class="num">163</td>
+          <td>Started 12 Nov. 31 in the series, five emails each</td>
+          <td><span class="pill live">Live</span></td>
+        </tr>
+        <tr>
+          <td><strong>Drive-by</strong></td>
+          <td>Owners identified from plate captures and emailed by Capture, with a VIN, never recorded on the lot and not in your service records.</td>
+          <td class="num">1,926</td><td class="num">654</td><td class="num">1,906</td>
+          <td>Started 12 Nov. 312 emailed; new sends paused 18 Nov while addresses are checked</td>
+          <td><span class="pill pause">Paused</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine" style="margin-top:10px">"On the list" for the drive-by group counts only people with a VIN. A further 8,172 of the people Capture emailed had no VIN link, so they cannot be quoted. "Quoted" includes older vehicles that are not eligible to be emailed.</p>
+  </section>
+
+  <section>
+    <h2>Who is eligible, and why the lists shrink</h2>
+    <p>A customer receives emails only when all of the following hold. The same rules apply to every audience.</p>
+    <ul>
+      <li>The vehicle is model year 2014 or newer. This is the largest filter on the two new lists: the recall visitors have a median model year of 2012, and the drive-by list the same, so most of those vehicles are simply too old to cover.</li>
+      <li>There is no vehicle service contract already on file.</li>
+      <li>We have a working email address, and the person has not opted out, bounced, or marked a previous email as spam.</li>
+      <li>The vehicle is not a heavy-duty truck. Nothing above the F-150 class is rated in this program today (F-250 and up, RAM 2500 and up, GM 2500 and 3500), so those customers never receive an email. The proposal above would change that.</li>
+      <li>Nobody receives two series. A person who appears in more than one list is emailed once, in the first group they qualified for.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What the emails say</h2>
+    <p>Each audience has its own ten-email series over 60 days, written for its situation. No series calls the product a warranty, and none mentions the cameras.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Audience</th><th>Opening message</th><th>Sent as</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Service drive</strong></td><td>You serviced your vehicle with us on this date, and one thing is missing from your file. Here is a real monthly price.</td><td>Ferrario Ford Service, from service@ferrario.driveoneprogram.com</td></tr>
+        <tr><td><strong>Recall visitors</strong></td><td>The recall fixed one thing, for free. The rest of the car is on you. Here is a real monthly price.</td><td>Ferrario Ford Service, from service@ferrario.driveoneprogram.com</td></tr>
+        <tr><td><strong>Drive-by</strong></td><td>We have not met. Ferrario Ford is the Ford store on Corning Rd, and here is a real price for your vehicle anyway.</td><td>Ferrario Ford with DriveOne Service, from service@ferrario.driveoneservice.com</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px">Every email carries the same offer: our Platinum plan, a 0% payment plan over up to 36 months with 5% down and no credit check, a 30-day full refund, roadside assistance anywhere in the US, and a <strong>$0 deductible when the covered repair is done at Ferrario Ford</strong>. That last point is printed in every email, because it is the reason to come back to your service drive rather than any shop. Checkout is entirely online. Nobody is called.</p>
+  </section>
+
+  <section>
+    <h2>Pricing after the November reduction</h2>
+    <div class="grid">
+      <div class="tile"><div class="n">$85.53</div><div class="k">Average monthly quoted</div><div class="d">Service drive customers priced so far, at the new rates.</div></div>
+      <div class="tile"><div class="n">$56 to $324</div><div class="k">Monthly range</div><div class="d">Set by vehicle, mileage and term. Lowest monthly option is shown in the email.</div></div>
+      <div class="tile"><div class="n">2014 to 2025</div><div class="k">Model years in the service drive group</div><div class="d">Median 2018. Ford, Chevrolet, Nissan, Jeep and Toyota lead.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What has happened so far</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>When</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>7 to 22 Oct</td><td>Pilot run to the first 90 service drive customers: 220 emails, 7 quote clicks, no purchases. Paused at the store's request on 23 Oct.</td></tr>
+        <tr><td>10 to 11 Nov</td><td>Relaunched at the new pricing with the full service drive list of 1,098. Every October quote was replaced with a fresh one.</td></tr>
+        <tr><td>11 Nov</td><td>Recall and drive-by lists reconciled against your service records, loaded, and quoting started. Both email series approved and switched on.</td></tr>
+        <tr><td>12 Nov onward</td><td>First emails to all three groups. Tuesday to Friday only, 9 am to 4 pm Eastern, never more than 200 a day to the service drive group.</td></tr>
+        <tr><td>18 Nov</td><td>Drive-by sends paused so the remaining addresses can be checked. Service drive and recall groups continue.</td></tr>
+        <tr><td>20 Nov</td><td>1,054 emails to 774 people. 94% delivered, 7 click-throughs to a price, no sales yet.</td></tr>
+        <tr><td>3 Dec</td><td>3,192 emails to 1,168 people. 97% delivered, 8 click-throughs, no sales yet. Capture&#8217;s final reconciliation confirmed 163 lot visitors and 233 visits; the one recipient the store identified as an employee was removed from every list.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What Ferrario Ford should expect</h2>
+    <ul>
+      <li><strong>Calls to the service line.</strong> Every email prints (607) 734-1681. A customer may ring to ask whether the email is genuine. It is, and the price in it is theirs.</li>
+      <li><strong>Replies.</strong> Replies go to DriveOne, who answer coverage questions and pass anything about a specific vehicle to the store.</li>
+      <li><strong>Opt-outs.</strong> Every email has a one-click unsubscribe. Opt-outs, bounces and spam complaints remove the person from the program automatically, across all three groups.</li>
+      <li><strong>Sales.</strong> A purchase is posted to the store the moment it completes. The customer's contract names Ferrario Ford as the selling dealer and carries the $0 in-store deductible.</li>
+      <li><strong>This report.</strong> Refreshed on the first of each month with emails sent, quote clicks, contracts sold and opt-outs for each group.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What to expect</h2>
+    <p>These are planning ranges, not forecasts. They apply published vehicle service contract response rates for direct-to-consumer and affinity email programs to the number of people who will actually be emailed, and they assume the full ten-email series runs. Conversion on a cold list is historically about half that of a known customer, which is why the drive-by range is lower.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Audience</th><th class="num">People emailed</th><th>Benchmark response</th><th class="num">Contracts, low</th><th class="num">Contracts, high</th><th class="num">Sold so far</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Service drive</strong></td><td class="num">1,064</td><td>1% to 2% of people emailed</td><td class="num">11</td><td class="num">21</td><td class="num">0</td></tr>
+        <tr><td><strong>Recall visitors</strong></td><td class="num">56</td><td>1% to 2% of people emailed</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td><strong>Drive-by</strong></td><td class="num">654</td><td>0.5% to 1% of people emailed</td><td class="num">3</td><td class="num">7</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine" style="margin-top:10px">At the average quoted price, each contract is roughly $2,100 to $2,600 in written premium.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    Prepared by DriveOne for Ferrario Ford. Coverage is a vehicle service contract, not an insurance policy and not a manufacturer warranty, administered by Ascent Administration Services and, in New York, obligated by ORIAS Warranty Services. Customer data stays within the program and is never shared with third parties beyond the administrator.
+  </div>
+</footer>

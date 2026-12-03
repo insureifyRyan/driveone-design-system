@@ -1,9 +1,9 @@
 {
-  "$comment": "Copy deck for Ferrario Ford customers who CAME IN FOR RECALL WORK (the small tab of the reconciliation workbook): they have a service record for the recall and no vehicle service contract on file. Voice: DriveOne Red Bull register. Deadpan, cheeky, confident. No exclamation points. No em dashes or en dashes. Never call the DriveOne product a warranty. The hook is the recall itself: Ford paid to fix one named thing, and nothing else on the car is covered. Do not name the recall or the component; we do not have it per row. The odometer is an ESTIMATE (15,000 miles a year of age) unless Elevate recorded a real one, so every mileage mention says estimated and points at checkout to confirm.",
+  "$comment": "Copy deck for Ferrario Ford customers who whose vehicle the lot cameras recorded at the store after a Capture outreach email (the 'recall' bucket; the name is historical). SOFTENED 3 Dec 2026: Capture's case study confirmed these visits came from Service Marketing, not Recall Director, so the copy no longer claims recall work was done. It says only that the car has been at the store. Never claim a recall, a repair or a specific service on this deck. Voice: DriveOne Red Bull register. Deadpan, cheeky, confident. No exclamation points. No em dashes or en dashes. Never call the DriveOne product a warranty. The hook is the visit itself: the store already knows the car, and nothing on it is covered. The odometer is an ESTIMATE (15,000 miles a year of age) unless Elevate recorded a real one, so every mileage mention says estimated and points at checkout to confirm.",
   "campaign": {
     "id": "ff_visited_vsc_2026",
-    "name": "The recall was the free part: VSC offer to Ferrario recall customers",
-    "audience": "Ferrario Ford customers who came in for recall service, no vehicle service contract on file, deduped against the service drive campaign",
+    "name": "The store already knows the car: VSC offer to Ferrario lot visitors",
+    "audience": "Owners whose vehicle was recorded at Ferrario Ford after Capture's outreach, no vehicle service contract on file, deduped against the service drive campaign",
     "accentOpen": "[[",
     "accentClose": "]]"
   },
@@ -38,16 +38,16 @@
       "step": 1,
       "sendDay": 0,
       "slug": "01-the-recall-was-the-free-part",
-      "goal": "Use the recall visit as the honest opener: one thing was fixed for free, nothing else is covered, here is a real quote",
-      "subject": "{{first_name}}, the recall was the free part",
-      "subjectAlt": "Your {{vehicle_model}} got one thing fixed. The rest is on you.",
-      "preheader": "Ford paid for the recall. It covered exactly one thing. Your {{vehicle_year}} {{vehicle_model}} has no coverage for anything else. Fixable in four minutes, online.",
-      "eyebrow": "FROM THE STORE THAT DID YOUR RECALL",
-      "headline": "The recall fixed one thing. [[The rest of the car is on you.]]",
-      "subhead": "You came in to {{dealer_name}} for recall work. Nothing else on the {{vehicle_model}} is covered, and your file says so. You can fix that from the store that already knows the car. Bring a covered repair back to {{dealer_short}} and your deductible is $0.",
+      "goal": "Use the store visit as the honest opener: the store already knows the car, nothing on it is covered, here is a real quote",
+      "subject": "{{first_name}}, your {{vehicle_model}} has no coverage on file",
+      "subjectAlt": "Your {{vehicle_model}} has been in. The next repair is on you.",
+      "preheader": "You have been in to see us. Your {{vehicle_year}} {{vehicle_model}} has no coverage for the next repair. Fixable in four minutes, online.",
+      "eyebrow": "FROM THE STORE YOU VISITED",
+      "headline": "You have been in. [[The next repair is still on you.]]",
+      "subhead": "Your {{vehicle_model}} has been to {{dealer_name}}, and your file shows nothing on it is covered. You can fix that from the store that already knows the car. Bring a covered repair back to {{dealer_short}} and your deductible is $0.",
       "body": [
-        "You brought your {{vehicle_year}} {{vehicle_model}} in to us for a recall. Ford paid for that, as it should, and the work covered exactly one thing: the part the recall named.",
-        "What it did not cover is everything else. Your file at {{dealer_name}} shows no vehicle service contract on the car, which means the next repair that is not a recall and is not routine is priced at whatever that repair happens to cost.",
+        "Your {{vehicle_year}} {{vehicle_model}} has been to {{dealer_name}} recently. Thank you for that.",
+        "Your file with us shows no vehicle service contract on the car, which means the next repair that is not routine is priced at whatever that repair happens to cost.",
         "You do not have to buy that off a television commercial. You can buy it from the store that just had the car on a lift, at the price at the top of this email, worked out for your vehicle at an estimated {{vehicle_mileage}} miles. If the odometer says something different, you confirm it at checkout and the price updates."
       ],
       "featureRows": [
@@ -84,9 +84,9 @@
       "preheader": "A covered repair at our store costs you zero. Not reduced. Zero.",
       "eyebrow": "THE ARITHMETIC",
       "headline": "There is a bill coming. [[We can make it zero.]]",
-      "subhead": "The recall was free because Ford owed it. The next repair is not owed by anyone, unless you arrange that now.",
+      "subhead": "Routine maintenance is a bill you can plan for. The next real repair is not, unless you arrange that now.",
       "body": [
-        "A recall fixes what the manufacturer admits to. The alternator does not come with an admission. Your {{vehicle_year}} {{vehicle_model}} is a normal car having a normal life, and normal cars eventually produce a bill that is not routine and is not a recall. Alternators. Transmissions. Infotainment units that cost more than your first car.",
+        "Your {{vehicle_year}} {{vehicle_model}} is a normal car having a normal life, and normal cars eventually produce a bill that is not routine. Alternators. Transmissions. Infotainment units that cost more than your first car.",
         "Routine maintenance is not covered by any vehicle service contract, ours included, so we are not going to pretend the oil changes become free.",
         "The bill this is for is the other one. A covered repair, brought back to {{dealer_name}}, costs you nothing at all. The only decision is whether to price that now, while the car is healthy, or later, when it is not."
       ],
@@ -183,7 +183,7 @@
         },
         {
           "icon": "H",
-          "title": "The shop that just did your recall",
+          "title": "The store that already knows your car",
           "subtitle": "Same lift, same technicians. We would rather you came back on your terms than on a tow truck."
         }
       ],
@@ -286,7 +286,7 @@
       "headline": "We are not [[the people from the commercial.]]",
       "subhead": "You have had the call about your vehicle's extended warranty. Possibly during dinner. Possibly twice. You have also seen the ads offering coverage by monthly subscription.",
       "body": [
-        "Here is the difference, and it is not subtle. Those callers do not know your car. We had your {{vehicle_year}} {{vehicle_model}} on a lift for its recall, and you have stood in our building.",
+        "Here is the difference, and it is not subtle. Those callers do not know your car. Your {{vehicle_year}} {{vehicle_model}} has been to our store, and you have stood in our building.",
         "The subscription pitch is its own thing. A subscription covers you for as long as you keep paying it, at whatever the price becomes. What we sell is a contract: a term, a mileage allowance and a price, all fixed on the day you buy, transferable if you sell the car, refundable in full for 30 days.",
         "So we are not a call center that bought your number, and we are not an app with a monthly charge. We are a Ford store with a service drive and a street address. Coverage is administered by {{administrator}} and honored at any licensed repair facility they authorize, which makes it a real contract with a real obligor, sold by a store you can drive to."
       ],
@@ -408,7 +408,7 @@
       "body": [
         "You have now received ten emails about vehicle service contracts. That is enough emails about vehicle service contracts.",
         "Your quote stays live and your link keeps working. If the {{vehicle_model}} makes a sound you do not like in March, it will be there.",
-        "Either way, thank you for bringing the {{vehicle_model}} in for its recall. That part we would like to keep doing."
+        "Either way, thank you for bringing the {{vehicle_model}} in to see us. That part we would like to keep doing."
       ],
       "featureRows": [
         {

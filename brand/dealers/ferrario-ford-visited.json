@@ -82,7 +82,7 @@
     "copyDeckNote": "Ten emails written for people who came in for RECALL work and have no VSC: the opener is that Ford paid to fix one named thing and nothing else on the car is covered. The recall itself is never named (not held per row). The mileage is an estimate unless Elevate recorded one, and every mention says so.",
     "vehicleLine": "Est. {{vehicle_mileage}} miles &nbsp;&middot;&nbsp; confirm at checkout",
     "vehicleLineNote": "Replaces the service drive card's 'Serviced {{last_ro_date}} · N miles'. This bucket has no RO date and its odometer is modelled at 15,000 miles a year of age (vsc_audience.est_mileage) unless Elevate holds a real reading, so the card says so and points at checkout, where the customer types the real figure before paying.",
-    "relationshipLine": "You are receiving this because you have had recall service at {{dealer_name}}.",
+    "relationshipLine": "You are receiving this because your vehicle has been to {{dealer_name}}.",
     "relationshipLineNote": "CAN-SPAM 'why you are getting this' line in the footer. The default says 'you have serviced a vehicle with', which is untrue for this bucket.",
     "mileageLine": "The mileage shown is an estimate based on the vehicle's age. You confirm the actual odometer reading at checkout and the quote is recalculated before you pay.",
     "mileageLineNote": "Footer disclosure. The default refers to the odometer recorded at the last visit, which this bucket does not have.",

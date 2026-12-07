@@ -58,6 +58,42 @@ Every DriveOne Direct campaign, ad set, pixel and custom audience lives on `8333
 Calling `list_meta_custom_audiences` without the account id returns "0 audiences", which reads
 like the audience was deleted. It was not. It is on the other account.
 
+**State as of 7 Dec 2026: demand problem confirmed. Overspend back. Reporting quota exhausted.**
+
+**Adspirer's annual allowance is exhausted** (100%, 8 calls left on 7 Dec, down from 120 the week
+before while this check used 5). Something else on the account consumes ~110/week. **Overage
+billing is ON**, so the ceiling lifts to 7,200 paid calls 48 hours after exhaustion. Flagged to
+Ryan as the one open item with a direct cost. **Budget 3 or 4 calls per check from now on**, in
+priority order: live campaign details, daily spend series, pixel Sunday sample, compliance.
+
+**Cap reset again: delivery resumed 1 Dec**, as it did on 1 Oct and 1 Nov. Someone resets $1,000
+roughly monthly.
+
+**The overspend is back.** Oct averaged $152/day, Nov $99.43 (declared resolved 9 Nov), **1 to 6
+Dec averaged $133.45** against the $100 budget. $800.71 over six days. Prediction made 7 Dec: dark
+on 8 Dec with a part-day stub.
+
+**THE HEADLINE FINDING, and a correction to how it was framed.** For weeks the standing line was
+that quote starts are "flat at 0 to 7 a Sunday in every condition". That quoted a RANGE while the
+TOTALS were falling:
+
+| Period | Quote starts | Per Sunday |
+|---|---|---|
+| Four Sundays in Oct | 5, 3, 7, 6 = **21** | 5.25 |
+| Six Sundays since | 0, 6, 0, 4, 0, 0 = **10** | 1.67 |
+
+Quote starts have fallen about two thirds, **roughly in proportion to traffic**. **Cleanest
+statement: the conversion rate is broadly unchanged and the volume has fallen by about two thirds.
+It is a demand problem, not a measurement puzzle.** Watch totals, never ranges.
+
+**Like-for-like with ads running both times, 434 (4 Oct) has become 161 (6 Dec).** Ads roughly
+double traffic (161 on against 74 to 92 off) but the underlying level has more than halved.
+**Seasonality looks unlikely:** Thanksgiving weekend read mid-band (80, not lowest) and early
+December read 161, the highest in a month.
+
+**Since 1 Nov: $1,800 spent, zero quotes, zero sales.** The only recorded conversion remains one
+Messenger thread opening.
+
 **State as of 30 Nov 2026: 19 days dark. Traffic settled at the lower level.**
 
 Nothing delivered since 11 Nov. Cap not reset, campaign state unchanged for three weeks.

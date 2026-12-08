@@ -58,6 +58,36 @@ Every DriveOne Direct campaign, ad set, pixel and custom audience lives on `8333
 Calling `list_meta_custom_audiences` without the account id returns "0 audiences", which reads
 like the audience was deleted. It was not. It is on the other account.
 
+**7 Dec 2026, IMPORTANT: real quote counts are reachable. Use them, not the pixel.**
+
+**DTC quotes live in Metricbridge under source `kovara`.** Identify it by contract numbers like
+`DTCV0101003`, real `contract_price` values, `organization_id` set and `partner_id` null; records
+sync within minutes of creation. `mcp__Metricbridge_MCP__get_quotes` with `source="kovara"` plus a
+date range and `limit=1` returns a `total`, which is a whole-period count for one cheap call. **It
+costs no Adspirer quota**, which matters permanently now that the annual allowance is exhausted.
+
+| Period | Quotes | Per day |
+|---|---|---|
+| October | 96 | 3.10 |
+| November | 68 | 2.27 |
+| 1 to 6 Dec | 7 | **1.17** |
+
+**Quotes are down about 62% since October.** The Meta pixel independently put quote starts down
+about two thirds. **Two unrelated systems agreeing closes the demand question**: the decline is
+real, not a measurement artefact.
+
+**Method lesson, the most expensive one on this engagement.** For three weeks the open-items list
+led with "check your own analytics, only you can settle this", while a quote system of record was
+reachable from here the whole time and answered it better than the pixel ever could. The
+conclusion was right and the route was slow, and it pushed work onto Ryan that did not need to be
+his. **Before asking the user to go and look something up, check whether a connected system
+already holds the answer.**
+
+**Do NOT confuse the sources.** `elevate_service_drive` is the DEALER track, not DriveOne Direct;
+it carries thousands of `vehicle_added` records and is a different business. Flagged separately on
+7 Dec: it holds **no records dated after 19 Nov** despite syncing daily, so either that channel
+stopped or its ingest is stuck while reporting success.
+
 **State as of 7 Dec 2026: demand problem confirmed. Overspend back. Reporting quota exhausted.**
 
 **Adspirer's annual allowance is exhausted** (100%, 8 calls left on 7 Dec, down from 120 the week

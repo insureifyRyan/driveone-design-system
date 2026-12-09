@@ -50,6 +50,24 @@ not sold-customer nurture. The dealership is the sender; DriveOne is the provide
 
 ## STATUS: FERRARIO RESTARTED 9 Nov 2026
 
+**9 Dec 2026, 13:50 UTC, DMS ONLY. Ryan's instruction: "I don't want anything to do
+with camera data. I want simple DMS. The customer was here and we quoted."** Ferrario
+markets only to customers confirmed by a dealership repair-order (DMS) export. Done that
+morning, before the 14:07 UTC send:
+- 1,026 active service drive enrolments whose quotes predate the 8 Dec DMS load were set
+  to `status = 'held_not_dms'`. Most came from a 28 Jul to 6 Aug bulk load into Elevate
+  whose source is unconfirmed: 8% had a 607/570 phone and 15% a Ford or Lincoln, against
+  86% and 82% in the genuine 8 Dec repair-order file. None of the 1,123 pre-8-Dec quotes
+  carries a service_advisor_id. Ask Stephen where that load came from before releasing any.
+- The camera campaigns were held the same way: recall (`ferrario-ford-visited`, 30) and
+  drive-by (`ferrario-ford-list`, 213, plus its 373 already `held_list_pause`). Their
+  intakes, recall 01 `UC9l4GQBJXIRKkJI` and drive-by 01 `JDB3DiprdnKBN8Op`, were unpublished.
+- Still sending: the 197 from the 8 Dec DMS file. The scheduler and pricing claim only
+  `status = 'active'`, so a hold stops everything for that person with their step kept.
+  Releasing is `update ... set status = 'active'`, and only on Ryan's word.
+- The weekday Captured sweep (trigger `trig_017iz3aAxnQGoLCAdLSXtzt3`) was rewritten:
+  camera reports are ledgered and left; DMS repair-order files are reported, not loaded.
+
 **20 Nov 2026, 13:00 UTC, INCIDENT: THE SERVICE DRIVE INTAKE SWEPT UP THE CAMERA
 BUCKETS.** Raising the service drive cohort cap to 5000 on 18 Nov let the hourly 01
 (`AJYWBfCCu66B6x4n`) enrol 664 more people at 21:23 UTC: 19 genuine older visits (May

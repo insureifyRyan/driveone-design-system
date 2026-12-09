@@ -92,6 +92,8 @@ The ingest and the monthly report are currently Claude scheduled tasks bound to 
 
 ## The three Ferrario campaigns
 
+> **9 Dec 2026: DMS only.** Ryan stopped all camera-sourced marketing and held every service drive enrolment not confirmed by a dealership repair-order export (status `held_not_dms`). Only the 8 Dec DMS load is sending. Recall and drive-by intakes are unpublished. See the status section of the service-drive skill.
+
 Same engine three times. Each is its own dealer file, copy deck, campaign id, From address and pace, and shares the partner id, so one person can never be enrolled twice across them.
 
 <table style="width:100%;">

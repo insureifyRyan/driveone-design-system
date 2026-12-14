@@ -58,6 +58,46 @@ Every DriveOne Direct campaign, ad set, pixel and custom audience lives on `8333
 Calling `list_meta_custom_audiences` without the account id returns "0 audiences", which reads
 like the audience was deleted. It was not. It is on the other account.
 
+**State as of 14 Dec 2026: THE SPEND IS NOT PRODUCING QUOTES. Evidence, not argument.**
+
+**November splits into a clean natural experiment**: ads ran 1 to 11 Nov, then stopped for 19 days.
+Same month, same site:
+
+| Period | Spend | Quotes | Per day |
+|---|---|---|---|
+| 1 to 11 Nov | **$1,000** | 19 | **1.73** |
+| 12 to 30 Nov | **$0** | 46 | **2.42** |
+
+**40% more quotes per day with the ads off.** This matches Meta's own zero-conversion attribution
+from a completely independent direction. Caveats stated to Ryan: click-to-quote lag could put some
+of the 46 in the dark window (19 days is too long for lag to explain most of it); the counts are
+19 and 46, not thousands; and they sum three short of the monthly total on date-filter boundaries.
+What makes it credible is the DIRECTION: the overall trend is downward, so the later period should
+have been weaker and was stronger.
+
+**RECOMMENDATION CHANGED 14 Dec.** Three months were spent arguing placements, Reels versus
+Instagram. The prior question is **whether this $1,000/month should go to Meta at all.** Advice
+given: stop resetting the cap in January, watch quotes for a month with no Meta spend, and put the
+money against the 13,000-person retargeting list that has never been used. The rebuilt Facebook
+campaign answer is now **no**, not "launch it instead".
+
+**Quote trend:** Oct 96 (3.10/day), Nov 68 (2.27), Dec to date 12 (0.92), last 7 days 5 (0.71).
+Down 70% on October. **Confound now live:** mid-December is a genuine holiday lull, flagged on
+23 Nov as the thing to watch, so the December fall is partly seasonal and cannot be separated
+until mid January. Treat Oct-to-Nov as established, December as partly seasonal.
+
+**The cap, third consecutive run exact to the cent.** 1 to 9 Dec: $141.98, $159.07, $138.75,
+$131.12, $129.07, $101.75, $97.81, $100.41, **$0.04** = exactly $1,000.00. A 7 Dec prediction of
+"dark on 8 Dec" held within a day (full day on the 8th, died on the 9th).
+**Overspend refined: it front-loads, it does not persist.** First five days ~$140/day, last three
+~$100, whole run $125/day. October behaved the same, November did not; two of three is not a rule,
+so do not theorise. **The daily budget barely matters: every run ends at $1,000 and lasts 9 to 11
+days.**
+
+**The Adspirer allowance rebilled automatically around 9 Dec** (calls work again after being
+refused on 7 Dec), so a second paid block of up to 7,200 is running. Metricbridge quote counts cost
+nothing, so the weekly check survives regardless.
+
 **7 Dec 2026, IMPORTANT: real quote counts are reachable. Use them, not the pixel.**
 
 **DTC quotes live in Metricbridge under source `kovara`.** Identify it by contract numbers like
